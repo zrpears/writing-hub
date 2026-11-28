@@ -1157,7 +1157,7 @@ function clPickSheet(k){const c=clC;if(!c)return;const xl=k==='research'?'What s
   const fill=()=>{if(!edited)ta.value=clBuild(k,c,xi.value)};fill();ta.oninput=()=>{edited=true};xi.oninput=fill;if(k==='research')xi.focus()})}
 function clLog(k){const key=wkKey(),w=wk(key),h=(w.h||[]).slice(-29);h.push({t:Date.now(),a:CLA[k][0],on:clC?snip(clC.on,50):''});S.journey.wk[key]={...w,h,updated:Date.now()};save(1)}
 function hoffs(k){const h=wk(k).h||[];if(!h.length)return '';return `<span class="lbl">Claude hand-offs this week</span><div class="hoffs">${h.slice(-12).map(x=>`<span>${esc(x.a)}${x.on?' · '+esc(snip(x.on,28)):''}</span>`).join('')}</div>`}
-function openClaude(){const a=document.createElement('a');a.href=/Android/i.test(navigator.userAgent)?'intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.anthropic.claude;S.browser_fallback_url='+encodeURIComponent('https://claude.ai/new')+';end':'https://claude.ai/new';const and=/Android/i.test(navigator.userAgent);if(!and)a.target='_blank';else if(top!==self)a.target='_top';a.rel='noopener';document.body.appendChild(a);try{a.click()}catch(e){}a.remove();
+function openClaude(){const a=document.createElement('a');a.href=/Android/i.test(navigator.userAgent)?'intent://#Intent;scheme=claude;package=com.anthropic.claude;end':'https://claude.ai/new';const and=/Android/i.test(navigator.userAgent);if(!and)a.target='_blank';else if(top!==self)a.target='_top';a.rel='noopener';document.body.appendChild(a);try{a.click()}catch(e){}a.remove();
  if(and)setTimeout(()=>{if(!document.hidden)toast('Copied. Open the Claude app and paste it in.')},1600)}
 
 Object.assign(A,{
