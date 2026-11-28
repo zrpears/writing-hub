@@ -1364,7 +1364,7 @@ function settingsSheet(){const canShare=(()=>{try{return !!(navigator.canShare&&
  ${!standalone()&&(instEv||/Android/i.test(navigator.userAgent))?`<div class="setg"><h3>Install</h3><p>Put the hub on your home screen as its own app: full screen, its own icon, works offline.</p><div class="row"><button class="btn pri" data-act="install">Install the hub</button></div></div>`:''}
  <div class="setg"><h3>Look</h3><button class="tog" data-act="setNight" aria-pressed="${!!S.prefs.night}">Lamplight (night mode, writing side)<span></span></button><p style="margin-top:6px">Text size and line width are in the editor, under Aa.</p></div>
  <div class="setg"><h3>Find</h3><p>Search everything from the magnifier at the top of each main screen. Ctrl+Shift+F with the keyboard.</p></div>
- <div class="row" style="margin-top:18px"><button class="btn pri" data-act="close">Done</button></div>`)}
+ <div class="row" style="margin-top:18px"><button class="btn pri" data-act="close">Done</button></div><p class="fhint" style="margin-top:14px">Version 1.1 · Nov 28</p>`)}
 
 Object.assign(A,{
  find(){findOpen()},
