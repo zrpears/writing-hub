@@ -360,6 +360,13 @@ details.exg summary{cursor:pointer;font-weight:500;padding:8px 0;min-height:40px
 .bkrem{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--sheet);border:1px solid var(--line);border-left:4px solid var(--margin);border-radius:12px;padding:10px 12px 10px 16px;margin:-10px 0 22px}
 .bkrem p{flex:1 1 220px;margin:0;font-size:15px}
 .bkrem .btn{min-height:40px;padding:6px 14px}
+/* lined paper: every line of text sits on a ruled line (lines every 34px) */
+#resume{gap:0;padding:17px 28px 34px 78px}
+#resume>*{margin:0}
+#resume .lbl,#resume .where{display:block;font-size:13px;line-height:22px;padding-top:12px}
+#resume .t{font-size:clamp(24px,2.4vw,30px);line-height:34px}
+#resume .snip{line-height:34px;position:relative;top:4px}
+#resume .go{margin-top:17px}
 </style>
 </head>
 <body>
@@ -1364,7 +1371,7 @@ function settingsSheet(){const canShare=(()=>{try{return !!(navigator.canShare&&
  ${!standalone()&&(instEv||/Android/i.test(navigator.userAgent))?`<div class="setg"><h3>Install</h3><p>Put the hub on your home screen as its own app: full screen, its own icon, works offline.</p><div class="row"><button class="btn pri" data-act="install">Install the hub</button></div></div>`:''}
  <div class="setg"><h3>Look</h3><button class="tog" data-act="setNight" aria-pressed="${!!S.prefs.night}">Lamplight (night mode, writing side)<span></span></button><p style="margin-top:6px">Text size and line width are in the editor, under Aa.</p></div>
  <div class="setg"><h3>Find</h3><p>Search everything from the magnifier at the top of each main screen. Ctrl+Shift+F with the keyboard.</p></div>
- <div class="row" style="margin-top:18px"><button class="btn pri" data-act="close">Done</button></div><p class="fhint" style="margin-top:14px">Version 1.1 · Nov 28</p>`)}
+ <div class="row" style="margin-top:18px"><button class="btn pri" data-act="close">Done</button></div><p class="fhint" style="margin-top:14px">Version 1.2 · Nov 28</p>`)}
 
 Object.assign(A,{
  find(){findOpen()},
