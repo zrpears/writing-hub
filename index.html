@@ -378,6 +378,82 @@ details.exg summary{cursor:pointer;font-weight:500;padding:8px 0;min-height:40px
 #ptPill[hidden]{display:none}
 #ptPill svg{width:18px;height:18px}
 @media(max-width:760px){#ptPill{bottom:calc(92px + env(safe-area-inset-bottom))}}
+/* ---------- v1.4: Ready for edit, folders, read aloud, poetry, daily tile ---------- */
+#tabs{grid-template-columns:repeat(3,minmax(0,1fr));max-width:560px}
+.fold{margin:-6px 0 18px}
+.etb .rdy{display:inline-flex;align-items:center;gap:6px;padding:0 14px;margin:0 4px;border:1px solid var(--line);border-radius:999px;color:var(--ink2);font-size:14px;font-weight:500;white-space:nowrap;min-height:38px}
+.etb .rdy svg{width:18px;height:18px}
+.etb .rdy:hover{color:var(--acc);border-color:var(--acc);background:none}
+.etb .rdy.done{background:var(--accs);border-color:transparent;color:var(--acc)}
+.item .open small.fin{color:var(--acc);font-weight:500}
+@media(max-width:760px){.etb #edReady{order:8;min-height:36px;padding:0 10px;font-size:13px;margin:0 2px}.etb>[data-act=focus]{order:9}}
+/* read aloud */
+#raBar{position:fixed;left:50%;width:max-content;transform:translateX(-50%);bottom:calc(22px + env(safe-area-inset-bottom));z-index:30;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px;padding:6px;max-width:calc(100% - 16px);background:var(--ink);color:var(--paper);border-radius:22px;box-shadow:0 14px 34px -14px #000a}
+#raBar[hidden]{display:none}
+#raBar button{color:inherit;min-width:42px;min-height:42px;padding:0 10px;display:inline-grid;place-items:center;border-radius:14px;font-size:14px;font-weight:500}
+#raBar button:hover{background:#ffffff1c}
+#raBar .pri{background:var(--margin);color:#fff}
+#raBar .pri:hover{background:var(--margin)}
+#raBar .rsp{display:inline-flex;align-items:center;border-left:1px solid #ffffff2e;border-right:1px solid #ffffff2e;margin:0 4px;padding:0 2px}
+#raBar .rsp b{min-width:38px;text-align:center;font:600 14px var(--sans);font-variant-numeric:tabular-nums}
+#raBar svg{width:20px;height:20px}
+#raBar .sm{display:none}
+::highlight(ra){background-color:#f2cf5b80}
+body.night ::highlight(ra){background-color:#e2b36b4d}
+@media(max-width:760px){#raBar{bottom:calc(84px + env(safe-area-inset-bottom));padding:4px}#raBar button{min-width:34px;padding:0 6px}#raBar .rsp{margin:0 2px}#raBar .rsp b{min-width:34px}#raBar .lg{display:none}#raBar .sm{display:inline}}
+body.raon #toast{bottom:calc(150px + env(safe-area-inset-bottom))}@media(max-width:760px){body.raon #toast{bottom:calc(150px + env(safe-area-inset-bottom))}}
+/* poetry */
+.page{position:relative}
+#gut{position:absolute;inset:0 0 auto 0;height:0;pointer-events:none}
+#gut .gl{position:absolute;transform:translateX(-100%);padding-left:6px;font:500 12px var(--sans);color:var(--ink2);opacity:.75;white-space:nowrap;font-variant-numeric:tabular-nums;display:flex;align-items:center}
+#gut .gl.ok{color:var(--acc);opacity:1}
+#gut .gl.off{color:var(--margin);opacity:1}
+#gut .gl.ex{opacity:.4}
+body.poem #ed{white-space:pre-wrap;tab-size:4;padding-right:var(--gutw,0px)}
+body.poem.pcenter #ed{text-align:center;padding-left:var(--gutw,0px)}
+body.poem #ed p,body.poem #ed div{margin:0}
+body.poem #ed.blank::before{content:'Start your poem. Every line break and space stays exactly where you put it.'}
+.pstrip{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 14px;border-bottom:1px solid var(--line);background:var(--paper)}
+.pstrip .pdesc{font-size:13px;color:var(--ink2);flex:1 1 220px;padding:0 6px;line-height:1.35}
+.pstrip .chip{min-height:34px;padding:2px 12px;font-size:13px}
+body.focus .pstrip{display:none}
+.jar{background:var(--sheet);border:1px solid var(--line);border-left:3px solid var(--margin);border-radius:10px;padding:10px 12px 4px}
+.jar p{margin:0 0 4px;font:17px/1.5 var(--serif);white-space:pre-wrap}
+.jar small{color:var(--ink2);font-size:12px}
+.jar .row{gap:4px}
+.colrow{display:flex;align-items:center;gap:2px;background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:2px}
+.colrow b{flex:1;font:500 17px var(--serif);padding:8px 6px}
+.ckl{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 12px;border:1px solid var(--line);background:var(--sheet)}
+.ckl i{width:22px;height:22px;border:1.5px solid var(--line);border-radius:6px;flex:none;display:grid;place-items:center;font-style:normal}
+.ckl.on i{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.ckl b{font:500 17px var(--serif)}
+/* daily tile: prompt of the day + skill of the week */
+#daily{margin-top:36px}
+.daily{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--sheet);border:1px solid var(--line);border-left:4px solid var(--margin);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.daily.writing{grid-template-columns:minmax(0,1fr)}
+.dhalf{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.dhalf+.dhalf{border-left:1px dashed var(--line)}
+.dhalf>.lbl{display:flex;align-items:center;gap:8px;margin:0;font-size:13px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;color:var(--acc)}
+.dhalf>.lbl svg{width:18px;height:18px}
+.dhalf .dp{font:19px/1.5 var(--serif);margin:4px 0 6px}
+.dhalf h3{font:500 23px/1.25 var(--serif);margin:4px 0 0}
+.dhalf .dsum{margin:0 0 4px;color:var(--ink2);font:17px/1.5 var(--serif)}
+.dhalf .row{margin-top:auto;padding-top:8px}
+.dles{border-top:1px solid var(--line);padding-top:4px}
+.dles summary{cursor:pointer;font-weight:500;color:var(--acc);min-height:40px;display:flex;align-items:center}
+.dles p{margin:0 0 10px;font:16px/1.6 var(--serif)}
+.dles ul{margin:0 0 10px;padding-left:20px;font:16px/1.55 var(--serif)}
+.dles li{margin-bottom:4px}
+.dex{display:grid;gap:8px;margin:4px 0 12px}
+.dex div{background:var(--paper);border-radius:10px;padding:10px 12px;font:16px/1.5 var(--serif)}
+.dex small{display:block;font:600 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin-bottom:2px}
+.dex .a small{color:var(--acc)}
+.dtimer{display:flex;align-items:center;gap:8px;font-weight:500;color:var(--ink2);padding:8px 12px;border:1px dashed var(--line);border-radius:12px}
+.dtimer.on{border-style:solid;border-color:var(--margin);border-left-width:4px;color:var(--ink)}
+.dtimer.on b{font:600 22px var(--sans);font-variant-numeric:tabular-nums;color:var(--acc)}
+.dtimer svg{width:20px;height:20px}
+#dwIn{min-height:240px;font-size:18px}
+@media(max-width:760px){.daily{grid-template-columns:minmax(0,1fr)}.dhalf+.dhalf{border-left:0;border-top:1px dashed var(--line)}.dhalf{padding:18px 16px 20px}}
 </style>
 </head>
 <body>
@@ -416,8 +492,9 @@ details.exg summary{cursor:pointer;font-weight:500;padding:8px 0;min-height:40px
 
   <section class="view" id="v-write">
     <h1>Write</h1>
-    <p class="sub">Your book and short stories. Drag the dots to reorder.</p>
+    <p class="sub">Your book, short stories and poems. Drag the dots to reorder.</p>
     <div class="tabs" id="tabs"></div>
+    <div id="wfold"></div>
     <div class="list" id="wlist"></div>
     <button class="btn pri" style="margin-top:16px" data-act="newItem" id="newBtn">New</button>
   </section>
@@ -444,14 +521,17 @@ details.exg summary{cursor:pointer;font-weight:500;padding:8px 0;min-height:40px
       <button class="pill" id="sprPill" data-act="sprint" hidden></button>
       <button data-act="sprint" data-ic="timer" aria-label="Sprint timer"></button>
       <button class="wide" data-act="snaps" data-ic="snap" aria-label="Snapshots"></button>
+      <button class="wide" data-act="raStart" data-ic="speak" aria-label="Read aloud"></button>
       <button class="wide" data-act="edPrompt" id="edPrompt" data-ic="screen" aria-label="Read in prompter" hidden></button>
       <button class="wide" data-act="postInfoEd" id="edPost" data-ic="cal" aria-label="Post details" hidden></button>
       <button class="wide" data-act="view" aria-label="Page settings" style="font:600 17px var(--serif)">Aa</button>
       <button class="phone" data-act="edMore" data-ic="more" aria-label="More tools"></button><span class="brk phone"></span>
+      <button class="rdy" data-act="readyEdit" id="edReady"></button>
       <button data-act="focus" data-ic="focus" aria-label="Distraction-free mode"></button>
     </div>
+    <div class="pstrip" id="pStrip" hidden></div>
     <div class="ednote" id="edNote" hidden><div><span class="lbl">Your note from last time</span><p id="edNoteTxt"></p></div><button class="btn ghost" data-act="noteSeen">Got it</button></div>
-    <div class="page"><div id="ed" contenteditable="true" spellcheck="true" aria-label="Your page"></div></div>
+    <div class="page"><div id="ed" contenteditable="true" spellcheck="true" aria-label="Your page"></div><div id="gut" aria-hidden="true"></div></div>
     <button class="btn fexit" id="fexit" data-act="focus">Exit focus</button>
   </section>
 
@@ -462,6 +542,7 @@ details.exg summary{cursor:pointer;font-weight:500;padding:8px 0;min-height:40px
     <div class="wsbar"><input id="wsQ" type="search" autocomplete="off" aria-label="Search"><button class="btn pri" data-act="wsNewB" id="wsNewB">New</button></div>
     <div id="wsChips"></div>
     <div id="wsList"></div>
+    <div id="daily"></div>
   </section>
 
   <section class="view" id="v-wsitem"></section>
@@ -484,8 +565,9 @@ details.exg summary{cursor:pointer;font-weight:500;padding:8px 0;min-height:40px
   <section class="view" id="v-posts">
     <h1>Substack</h1>
     <p class="sub">Your posts. Drag the dots to reorder.</p>
+    <div id="pfold"></div>
     <div class="list" id="plist"></div>
-    <button class="btn pri" style="margin-top:16px" data-act="postNew">New post</button>
+    <button class="btn pri" style="margin-top:16px" data-act="postNew" id="postNewB">New post</button>
   </section>
 
   <section class="view" id="v-journey">
@@ -531,6 +613,589 @@ details.exg summary{cursor:pointer;font-weight:500;padding:8px 0;min-height:40px
 <div id="toast" role="status"></div>
 
 <script>
+/* Prompt of the day (one per day of the year) + Skill of the week (a year-long course). All built in, works offline. */
+window.HUB_PROMPTS=[
+"A stranger hands your character an envelope and says, \"You'll know when to open it.\" Write the moment they decide it's time.",
+"Write a poem about the sound your house makes at 3 a.m.",
+"Describe the kitchen you grew up in, using only what you could hear and smell.",
+"A character finds a voicemail on an old phone from someone who died years ago. What does it say?",
+"Write about the first time you realized your parents were just people.",
+"In your story world, what's one thing that's illegal that would be normal here? Write a scene where someone breaks that law.",
+"Write a poem that starts with the line: \"Nobody warned me about…\"",
+"Two siblings divide up their late father's tools. Neither wants the hammer.",
+"Write a scene where someone lies to protect a person they don't even like.",
+"Describe a person entirely through what's in their junk drawer.",
+"Write a haiku about the first cold morning of the year.",
+"A diner waitress has worked the same shift for thirty years. Tonight, someone new sits in her section and she knows them.",
+"Write about a time you were sure you were right, and weren't.",
+"Your character wakes up and everyone in town has the same dream to report. Except them.",
+"Write a poem to an object you lost.",
+"A kid is sent to stay with a grandparent they've never met for one summer. Write the first dinner.",
+"Write a scene in which nobody says the word \"sorry,\" but it's an apology.",
+"Describe a storm from the point of view of someone who loves storms.",
+"Write about the best piece of advice you ever ignored.",
+"A character has one hour to say goodbye to a city they're leaving forever. Where do they go first?",
+"Write a poem in which every line is a question.",
+"Invent a holiday that only exists in your story's world. Write the night before it.",
+"Write a conversation between two old friends who haven't spoken in ten years, meeting in a hardware store.",
+"Write about a smell that takes you straight back to childhood.",
+"A soldier writes a letter home but leaves out the most important thing. Write the letter.",
+"Write a scene that takes place entirely in a car stopped at a red light.",
+"Write a poem about your hands and the work they've done.",
+"A character returns a library book that is forty years overdue. The librarian remembers them.",
+"Write about a moment you felt completely at peace.",
+"Describe a villain doing something kind when nobody is watching.",
+"Write a scene where two people are packing up a house.",
+"Write a poem called \"Things I Carry That You Can't See.\"",
+"A child asks a question at the dinner table that silences everyone. What is it?",
+"Write about a job you had that taught you something you still use.",
+"In a world where people can trade memories, someone tries to buy one of yours. Which one, and do you sell?",
+"Write a love poem that never uses the word love.",
+"A character gets lost on a hike as the sun goes down. Write the next twenty minutes.",
+"Write about a promise you made yourself.",
+"Describe a wedding from the point of view of the caterer.",
+"Write a scene where a character finds out they've been wrong about someone for years.",
+"Write a poem about the color of your hometown.",
+"A town's only stoplight has been blinking yellow for a decade. Today it turns green.",
+"Write about the first time you held a newborn.",
+"Your character is very good at one thing nobody values. Show them doing it.",
+"Write a scene where the weather matches nobody's mood.",
+"Write a poem in the voice of a tree in your yard.",
+"A character keeps a box of letters they never sent. Write one of them.",
+"Write about something you were afraid of as a kid and how you got over it, or didn't.",
+"Write the first page of a mystery that starts with a missing dog.",
+"Describe a person you love doing something ordinary, so the reader falls in love with them too.",
+"Write a scene set in a waiting room where everyone is waiting for different news.",
+"Write a cinquain (2, 4, 6, 8, 2 syllables) about coffee.",
+"A retired magician performs one last trick for his grandkids. It works too well.",
+"Write about a place you can never go back to.",
+"Two characters are stuck in an elevator. One of them is claustrophobic and hiding it.",
+"Write a poem that ends with the same word it starts with.",
+"Your story's world has a myth about how the sun was made. Write it as the old people tell it.",
+"Write about a time someone was kind to you and never knew how much it mattered.",
+"A teenager sneaks out at night and finds a parent already out there.",
+"Write a scene where an argument happens entirely over text messages.",
+"Write a poem about a Monday.",
+"Describe a city from above, through the eyes of someone in a plane landing there for the first time.",
+"Write about your earliest memory, then question whether it really happened that way.",
+"A character inherits a house and finds one locked room.",
+"Write a scene in which a character is pretending to be fine at a party.",
+"Write a poem about a road you've driven a hundred times.",
+"A detective has to solve a case in the town where she grew up. Write her first day back.",
+"Write about the moment you knew you wanted to become a writer.",
+"Write a monologue from someone who has just won the lottery and is terrified.",
+"Describe a meal that changed a relationship.",
+"Write a scene where a character teaches someone a skill they learned from a person they've lost.",
+"Write a haiku about something your child said.",
+"A lighthouse keeper sees a ship that sank a hundred years ago.",
+"Write about a habit you broke, or one that broke you.",
+"Your character is a terrible liar and has to lie to save someone. Write it.",
+"Write a scene set in a laundromat at midnight.",
+"Write a poem about something you'll never say out loud.",
+"In your story world, how do people say goodbye? Write a goodbye in that tradition.",
+"Write about a teacher who changed something for you.",
+"A man finds his own name carved into a tree in a forest he's never visited.",
+"Write a scene in which two characters fall in love while arguing.",
+"Write a poem about the inside of a pocket.",
+"Describe a fight between friends from the point of view of their dog.",
+"Write about the hardest physical thing you've ever done.",
+"A character wakes up in a hospital with no memory of the last week. Their phone has 47 messages.",
+"Write a scene where someone gets the news they've been waiting for, and it's not what they hoped.",
+"Write a poem about rain on a tin roof.",
+"A young cook in a busy kitchen ruins the boss's signature dish ten minutes before service.",
+"Write about something you collected as a kid.",
+"Write the scene where a hero realizes the villain had a point.",
+"Describe your perfect day off, hour by hour, then add one thing that goes wrong.",
+"Write a scene where a parent and an adult child talk while doing the dishes.",
+"Write a tanka (5, 7, 5, 7, 7 syllables) about the ocean.",
+"A small-town radio DJ gets a call-in request for a song that doesn't exist.",
+"Write about a time you were the new person.",
+"Your character has to choose between two people they love. Write the night before they decide.",
+"Write a scene set at a gas station in the middle of nowhere.",
+"Write a poem about the moment right before you fall asleep.",
+"In your world, magic has a cost. Write someone deciding it's worth paying.",
+"Write about a family recipe and the person who made it.",
+"A character discovers their quiet neighbor used to be famous.",
+"Write a scene where someone tries to break bad news gently and fails.",
+"Write a poem titled \"Instructions for Leaving.\"",
+"Describe an old photograph and the story of what happened one minute after it was taken.",
+"Write about something you're proud of that nobody ever noticed.",
+"Two strangers share an umbrella for one city block. Write those ninety seconds.",
+"Write a scene in which a character finally says no.",
+"Write a poem about the smell of a gym, a garage or a barn.",
+"A girl finds a map in her grandmother's Bible with an X on their own backyard.",
+"Write about the loneliest you've ever felt and what got you through it.",
+"Your character's superpower is something tiny and useless. Show it saving the day anyway.",
+"Write a scene set on the last night of summer camp.",
+"Write a poem about your favorite tool.",
+"A father and son go fishing, and neither says the thing they came to say.",
+"Write about the moment you became an adult, or the moment you realized you hadn't yet.",
+"Describe the inside of a bus at night from the back seat.",
+"Write a scene where a character has to apologize to a child.",
+"Write a limerick about a cat with a bad attitude.",
+"A hunter in your story world tracks a creature everyone says isn't real.",
+"Write about a time you were brave without meaning to be.",
+"Write a scene where a character reads a letter not meant for them.",
+"Write a poem about leaving the porch light on.",
+"A woman starts getting postcards from places she's planned to visit but never has.",
+"Write about what home means to you in three different places you've lived.",
+"Write a scene set during a power outage.",
+"Describe a character by what they order at a coffee shop and how.",
+"Write a poem about a word you love.",
+"Two rival bakers are forced to work together for a town festival.",
+"Write about a moment you wish you could do over.",
+"Your character finds out their whole family has been keeping a secret from them. Write the dinner afterward.",
+"Write a scene where someone gets a tattoo and explains why.",
+"Write a poem in the shape of a recipe.",
+"A man who hasn't cried in twenty years cries at a commercial.",
+"Write about the first car you drove, or the first one you remember riding in.",
+"In your world, everyone receives a name at age thirteen. Write a naming day that goes wrong.",
+"Write a scene set in a hospital cafeteria.",
+"Write a poem about the light on your kitchen floor.",
+"A night-shift security guard keeps hearing a piano in an empty building.",
+"Write about someone you lost touch with and wonder about.",
+"Write a scene where a character makes a choice they know is a mistake.",
+"Describe a town's main street through the eyes of someone visiting it for the last time.",
+"Write a haiku about a parking lot.",
+"Write a scene where two characters go to a funeral for someone they both disliked.",
+"Write about the smallest moment that changed your life.",
+"A child builds a fort and refuses to come out until a demand is met. What's the demand?",
+"Write a poem about something broken that still works.",
+"Your character can hear lies as a strange ringing. Write a day when everyone around them rings.",
+"Write about what your hands remember that your mind forgot.",
+"Write a scene in a barbershop or salon where a big decision gets made.",
+"Write a poem about your grandmother's or grandfather's kitchen.",
+"A widow takes up her late husband's hobby and turns out to be better at it.",
+"Write about a song that was playing at an important moment in your life.",
+"Write a scene in which a phone rings and nobody wants to answer it.",
+"Describe a forest as a place that is slowly waking up.",
+"Write a poem that is a list of things you'd save in a fire.",
+"Two soldiers on night watch talk about what they'll do when they get home.",
+"Write about a time you got exactly what you wanted and it wasn't enough.",
+"Write a scene where someone returns to their childhood home and new people live there.",
+"Write a poem about a small town at midnight.",
+"In your world, people carry their sins as stones in their pockets. Write someone trying to put one down.",
+"Write about the first time you saw the ocean, a mountain, or snow.",
+"A grocery store clerk notices the same old man buys a birthday cake every week.",
+"Write a scene with only two words of dialogue.",
+"Write a poem about patience.",
+"Write about a family argument that's been going on for years.",
+"A character finds a key in a coat at a thrift store.",
+"Write a scene where a character gives a toast and goes off script.",
+"Describe your desk as if it belongs to a character in a novel. What does it say about them?",
+"Write a sonnet's first four lines about getting older.",
+"A young woman takes over her father's struggling garage.",
+"Write about the hardest goodbye you've said.",
+"Your character has to spend one day as their worst enemy. Write the morning.",
+"Write a scene set at a high school reunion.",
+"Write a poem about the sky right before a storm.",
+"A boy convinces his little sister there's a monster in the creek. Then they both see it.",
+"Write about something you believed as a kid that turned out to be wrong.",
+"Write a scene where someone is caught doing something kind and is embarrassed by it.",
+"Write a poem about a bridge.",
+"In your world, there's a city that floats. Write what it's like to be born there and never touch the ground.",
+"Write about the most beautiful ordinary moment from this week.",
+"Two exes get stuck in the same airport during a blizzard.",
+"Write a scene where a character finally gets the courage to quit.",
+"Write a poem in the voice of a dog waiting by the door.",
+"A woman finds her own handwriting in a book she's never read.",
+"Write about a time you had to start over.",
+"Write a scene set in a church parking lot after the service.",
+"Describe the moment a party ends and the last guest leaves.",
+"Write a haiku about the moon over a gas station.",
+"A detective realizes the witness is lying, but the lie is protecting someone innocent.",
+"Write about what you wanted to be when you grew up and what happened to that dream.",
+"Write a scene where a grandparent tells a story the family has heard a hundred times, but this time it's different.",
+"Write a poem about silence.",
+"Your character wins an award for something they didn't do. Write the acceptance speech.",
+"Write about a friend who saw you at your worst and stayed.",
+"Write a scene where a character is trying not to fall asleep at the wheel.",
+"Write a poem about a scar.",
+"In your story world, what do people do on the longest night of the year? Write it.",
+"Write about a meal you'll never forget.",
+"A teenager gets a summer job at a cemetery.",
+"Write a scene where a character is holding something they can't put down.",
+"Write a poem titled \"What the River Knows.\"",
+"Describe a person asleep, from the point of view of someone who loves them.",
+"Write about a mistake that turned out to be lucky.",
+"Two old men argue about the same story from fifty years ago, each remembering it differently.",
+"Write a scene that opens with someone running.",
+"Write a poem about your children's shoes by the door.",
+"A woman agrees to be a stranger's emergency contact.",
+"Write about a sound that makes you feel safe.",
+"Write a scene set in a motel room.",
+"Write a poem about a field after harvest.",
+"Your character finds a message in a bottle addressed to them by name.",
+"Write about the moment you knew a relationship was over.",
+"Write a scene where a character visits a fortune teller as a joke and gets a real fortune.",
+"Describe a crowded place from the point of view of someone looking for one face.",
+"Write a poem in which each line starts with \"Before.\"",
+"A mechanic finds something hidden inside a car's door panel.",
+"Write about the best day you've had as a parent, child, or friend.",
+"Write a scene where two characters are trying to keep a secret from a third at a dinner party.",
+"Write a poem about the first snow your kids ever saw.",
+"In your world, books are rare and dangerous. Write someone reading one in secret.",
+"Write about a fear you still have.",
+"A character has to give a eulogy for someone they barely knew.",
+"Write a scene in a car wash.",
+"Write a poem about the night shift.",
+"Write about the town you'd live in if you could live anywhere.",
+"A girl's imaginary friend from childhood shows up at her college graduation.",
+"Write a scene where someone gets fired and handles it with surprising grace.",
+"Write a limerick about a disastrous camping trip.",
+"Describe an animal from the point of view of the animal it hunts.",
+"Write about something your body can do now that it couldn't before, or the other way around.",
+"Two characters are digging a hole in the middle of the night. Don't explain why until the last line.",
+"Write a scene where someone tells the truth and nobody believes them.",
+"Write a poem about the inside of your truck or car.",
+"Your character wakes up a hundred years in the future in the same bed.",
+"Write about a time you were trusted with something important.",
+"Write a scene at a yard sale where someone recognizes an item from their past.",
+"Write a poem called \"Inventory of a Hard Year.\"",
+"A rookie firefighter goes into their first burning building.",
+"Write about a tradition your family has and where it came from.",
+"Write a scene where a character is learning to read as an adult.",
+"Describe a sunrise to someone who has never seen one.",
+"Write a haiku about a toddler's tantrum.",
+"A ghost doesn't realize it's dead and keeps setting the table for dinner.",
+"Write about a moment you were proud of your parents.",
+"Write a scene where an ordinary errand turns into an adventure.",
+"Write a poem about the word \"home.\"",
+"In your story world, write the rules of a game children play, and then the game.",
+"Write about a book that changed how you see the world.",
+"A man who has never left his county buys a plane ticket.",
+"Write a scene in which a character is waiting for a call that will change everything.",
+"Write a poem about bread.",
+"Write about the kindest stranger you've ever met.",
+"Two kids find a wallet with a thousand dollars in it.",
+"Write a scene where a character must decide whether to forgive.",
+"Write a poem about the sound of your name in someone else's mouth.",
+"Describe a battle from the point of view of a medic.",
+"Write about where you go when you need to think.",
+"A character agrees to babysit and the child turns out to be very strange.",
+"Write a scene set in the last booth of a bar at closing time.",
+"Write a tanka about a long drive home.",
+"Your character has one superstition they can't break. Write the day they have to.",
+"Write about the moment you realized you were good at something.",
+"Write a scene where two people meet for a blind date and recognize each other.",
+"Write a poem about an empty chair.",
+"A small town holds its annual festival, but this year the founder's statue is missing.",
+"Write about a time you stood up for someone.",
+"Write a scene that takes place over a single cup of coffee.",
+"Describe what your street looks like in every season, in one paragraph each.",
+"Write a poem in which a kitchen speaks.",
+"In your world, write about a profession that doesn't exist here, and someone's first day doing it.",
+"Write about something you've never told anyone, but change the names.",
+"A woman buys a painting at an estate sale and realizes she's in it.",
+"Write a scene where a character has to choose which phone call to return first.",
+"Write a poem about the end of a long day.",
+"Write about how you've changed in the last five years.",
+"Two brothers inherit a failing farm and disagree about everything.",
+"Write a scene where someone sees a former teacher at the grocery store.",
+"Write a villanelle's first three lines. Make the first and third lines ones you'd want to repeat.",
+"Describe a character entirely through how they treat a waiter.",
+"Write about a holiday that went wrong.",
+"A character starts receiving texts from their own number.",
+"Write a scene where somebody comes home early and sees something they weren't supposed to.",
+"Write a poem about a fence.",
+"Write about what you hope your children remember about you.",
+"In your world, people can see each other's emotions as colors. Write a first date.",
+"A trucker picks up a hitchhiker who knows too much about her.",
+"Write a scene in which a character keeps almost saying something.",
+"Write a poem about the moment before a performance.",
+"Write about your favorite place to write, and why it works.",
+"A boy writes letters to a pen pal who turns out to be someone very different than he imagined.",
+"Write a scene set in a church during a thunderstorm.",
+"Describe the moment a toddler falls asleep in your arms.",
+"Write a haiku about a dropped ice cream cone.",
+"Write about the moment you realized you'd outgrown a friendship.",
+"A woman wakes to find her house is now in a completely different town.",
+"Write a scene where someone teaches their kid to ride a bike.",
+"Write a poem about the weight of keys.",
+"Your character finds proof that a town legend is true.",
+"Write about a decision that took courage.",
+"Write a scene set at a bus stop in the rain.",
+"Write a poem in which nothing happens, beautifully.",
+"A janitor at a school finds a note in a locker asking for help.",
+"Write about the last time you laughed until you cried.",
+"Write a scene where two strangers have to share a hotel room.",
+"Describe a room after a big argument.",
+"Write a poem about the hour after the kids go to bed.",
+"In your world, write a prayer someone says before a journey.",
+"Write about a moment you understood your own parent better.",
+"A character must break into their own house.",
+"Write a scene where a character goes to a support group for the first time.",
+"Write a poem about a winter coat.",
+"Write about what you would tell your younger self, and what they'd say back.",
+"A fisherman catches something that talks.",
+"Write a scene where a character visits a grave and isn't alone.",
+"Write a poem titled \"After.\"",
+"Describe a wedding reception through the eyes of a child under the table.",
+"Write about the hardest part of being a parent, a partner, or a friend.",
+"Two neighbors feud over a tree on the property line.",
+"Write a scene where someone finally opens a box they've avoided for years.",
+"Write a cinquain about your morning commute.",
+"Your character is the last person in town who remembers something important.",
+"Write about something you did this year that scared you.",
+"Write a scene in a doctor's office where the doctor is nervous.",
+"Write a poem about a thing you can't stop thinking about.",
+"A woman is invited to her own surprise party, a year early.",
+"Write about the place where you grew up as it is now.",
+"Write a scene set on a porch swing on a summer night.",
+"Write a poem about a promise.",
+"In your world, write about a festival that celebrates forgetting.",
+"Write about the person who first believed in your writing, or the person you wish had.",
+"A man discovers his late wife had a whole life he never knew about.",
+"Write a scene where a character learns to cook a dish from someone who's dying.",
+"Write a poem about first light.",
+"Describe your writing place right now, using all five senses.",
+"Write about a goal you're working toward and why it matters.",
+"A child writes a letter to the moon. The moon writes back.",
+"Write a scene in which a character gives away something they treasure.",
+"Write a poem about where you are right now.",
+"Write about the most important thing writing has taught you this year.",
+"Your character opens the front door to find themselves, ten years older, on the porch.",
+"Write a scene where a family drives home in silence after a big announcement.",
+"Write a poem that thanks someone who will never read it.",
+"Write about what you want to write next, and why you haven't yet.",
+"A song comes on the radio, and a character pulls over to the side of the road. Why?",
+"Write the last page of a story you haven't written yet.",
+"Write a scene where a character's car breaks down in a town they swore they'd never return to.",
+"Write a poem about the hum of a refrigerator in a quiet house.",
+"Write about a time you failed in front of other people, and what happened next.",
+"A baker leaves a different message in every loaf. One day, a customer writes back.",
+"Write a scene where two characters share a meal but want completely different things from it.",
+"Write a haiku about the first warm day of spring.",
+"In your story world, write the legend everyone tells about the oldest building in town.",
+"Write about a piece of clothing that holds a memory.",
+"A boxer has to throw a fight. Write the round where they decide not to.",
+"Write a poem about the walk from the car to the front door after a long shift.",
+"Write a scene in which a character is trying to remember a word and can't.",
+"Describe a grandparent's hands, and what they used to make.",
+"Write about a rule you grew up with that you've kept, or broken.",
+"A babysitter realizes the house has one more room than it did yesterday.",
+"Write a poem in which a season says goodbye.",
+"Write a scene where an old couple dances in their kitchen.",
+"Write about what you've learned from your kids, or from being someone's kid.",
+"A character finds their name on a list they didn't know existed.",
+"Write a poem about a ticket stub.",
+"Write a scene where someone has to tell a lie to a person who always knows.",
+"Write about a moment of quiet you stole for yourself this week."
+];
+window.HUB_SKILLS=[
+{t:"Show, don't tell",s:"Let the reader see the evidence and reach the feeling on their own.",
+ h:["Telling names a feeling or a trait: she was nervous, he was rich, the house was creepy. Showing gives the proof: the things a camera, a microphone or a nose would catch.","When readers work out the feeling themselves, they feel it instead of just being informed. Telling isn't banned (it's great for moving fast), but the moments that matter should be shown."],
+ ex:["Telling","Marcus was nervous about the interview.","Showing","Marcus wiped his palms on his slacks for the third time and read the receptionist's nameplate again, as if it might have changed."],
+ tr:"Pick one feeling: jealous, relieved, or ashamed. Write a short scene that makes it obvious without ever using the word or a synonym."},
+{t:"STAMP",s:"Five tools for bringing a moment to life: Senses, Thoughts, Actions, Meaning, Particulars.",
+ h:["STAMP is a checklist for making a scene feel real. You don't need all five in every paragraph, but when a moment feels flat, one of them is usually missing."],
+ l:[["Senses","What can be seen, heard, smelled, tasted and touched. Go past sight."],["Thoughts","What the character is thinking right now, in their own words."],["Actions","What bodies do. Small gestures count."],["Meaning","Why this moment matters to the character, or what it changes."],["Particulars","Exact names and details: not a car but a rust-red '98 Silverado."]],
+ ex:["Flat","Dad and I sat in the truck before school.","With STAMP","The heater ticked and smelled like burnt dust. Dad drummed two fingers on the wheel of the old Silverado. Say it now, I told myself. This was the last morning he'd drive me anywhere."],
+ tr:"Write a short moment from your own week. Use all five letters of STAMP at least once, then underline each one."},
+{t:"Strong verbs",s:"One exact verb beats a weak verb propped up with extra words.",
+ h:["Verbs carry the energy of a sentence. Weak verbs (was, went, got, made, looked) often need adverbs to do their job. A strong verb does it alone.","Hunt for 'was + -ing' and 'verb + adverb' pairs. Ask: what exactly is the body or the thing doing?"],
+ ex:["Weak","She walked quickly across the room and closed the door hard.","Strong","She crossed the room in four strides and slammed the door."],
+ tr:"Write a short paragraph of someone doing a chore. Then swap at least five verbs for sharper ones."},
+{t:"The telling detail",s:"One specific, surprising detail does more than a full inventory.",
+ h:["You don't need to describe everything. Readers fill in the rest from a few details, so pick the ones that only belong to this person or this place.","The best detail usually reveals something: a habit, a history, a contradiction."],
+ ex:["Inventory","His apartment had a couch, a TV, a small kitchen and some plants.","Telling detail","Every plant in his apartment was plastic, and he still watered them on Sundays."],
+ tr:"Describe a person you know using only three details. Choose details nobody else in the world would have."},
+{t:"Concrete over abstract",s:"Swap big, vague words for things the reader can picture.",
+ h:["Words like love, freedom, poverty, beauty and fear are abstract. Readers can't see them. Concrete nouns (a cracked phone screen, a pawn ticket, cold coffee) let readers feel the abstract idea without being told.","When you catch an abstract word, ask: what would this look like on a Tuesday afternoon?"],
+ ex:["Abstract","They were struggling financially.","Concrete","She paid for the milk in quarters and put the bread back."],
+ tr:"Choose an abstract word (loneliness, pride, home). Write a paragraph that makes the reader feel it using only concrete things."},
+{t:"Cut the filter words",s:"Drop 'she saw', 'he felt', 'I noticed' and put the reader right in the moment.",
+ h:["Filter words (saw, heard, felt, noticed, realized, watched, seemed) put a layer of glass between the reader and the experience. Usually you can delete them and just give the thing itself.","Keep a filter word only when the act of noticing matters to the story."],
+ ex:["Filtered","He heard the screen door slam and felt the cold air come in.","Direct","The screen door slammed. Cold air rolled across the floor."],
+ tr:"Write a paragraph of someone walking into a place for the first time. Then cross out every filter word and fix the sentences."},
+{t:"Make modifiers earn their place",s:"Adjectives and adverbs should add something the noun or verb can't.",
+ h:["'The tall giant' and 'whispered quietly' repeat themselves. Stacked adjectives (a big, dark, scary, old house) blur together.","One precise modifier beats three general ones. Often the fix is a better noun or verb."],
+ ex:["Stacked","The old, dirty, run-down motel sat sadly by the empty road.","Earned","The motel's sign still promised COLOR TV."],
+ tr:"Describe a place in four sentences with no adjectives or adverbs at all. Then add back only one."},
+{t:"Sentence rhythm",s:"Mix short and long sentences so your writing sounds alive.",
+ h:["Sentences that are all the same length sound like a drum machine. Vary them. A long sentence can roll and gather speed, carrying the reader through a list of things that keep coming. A short one stops them.","Use short sentences for impact and long ones for flow. Read your work aloud to hear the rhythm."],
+ ex:["Same length","The rain started. We ran to the car. I lost my shoe. We laughed a lot.","Varied","The rain came all at once, so hard it bounced off the parking lot and soaked us before we'd made it ten steps. I lost a shoe. We laughed the whole way home."],
+ tr:"Write a paragraph about something fast (a chase, a storm, a toddler escaping). Use at least one very long sentence and one sentence of three words or fewer."},
+{t:"Every scene wants something",s:"Give the character in each scene a goal, even a small one.",
+ h:["A scene without a goal drifts. When a character wants something in the moment (to get the last seat, to avoid a question, to leave early), every line has a direction.","The goal can be tiny. What matters is that something stands in the way."],
+ ex:["No goal","Jen went to the kitchen and talked to her mom about school.","With a goal","Jen needed twenty dollars before the bus came, and her mom was in a mood."],
+ tr:"Write a short scene where someone wants something small (a parking spot, a refill, an apology). Don't let them get it easily."},
+{t:"Dialogue that sounds real",s:"Real speech is short, broken and indirect. Write it that way, minus the boring parts.",
+ h:["People interrupt, answer the wrong question, trail off and rarely speak in full paragraphs. They almost never say exactly what they mean.","Cut the hellos, small talk and 'as you know' explanations. Start late, leave early."],
+ ex:["Stiff","'Hello, Tom. I am upset because you forgot my birthday yesterday.'","Real","'Nice of you to show up.' 'What?' 'Nothing. Forget it. Apparently that's your thing.'"],
+ tr:"Write a conversation of at least ten lines between two people arguing about where to eat. No dialogue tags except 'said'."},
+{t:"Said is invisible",s:"Use 'said' and actions to tag dialogue. Fancy tags pull focus.",
+ h:["Readers skim right over 'said' and 'asked', which keeps them in the conversation. Tags like 'exclaimed', 'retorted' and 'hissed' draw attention to the writer.","An action beat ('She set down her fork.') can replace a tag and add meaning at the same time."],
+ ex:["Busy tags","'You're late,' she snapped angrily. 'Traffic,' he retorted.","Clean","'You're late.' She didn't look up from the stove. 'Traffic,' he said."],
+ tr:"Write a tense exchange between a parent and a teen. Use only 'said', 'asked' and action beats."},
+{t:"Subtext",s:"The most important thing in a conversation is often the thing nobody says.",
+ h:["When characters talk around the real issue, readers lean in to figure out what's going on underneath. That's subtext.","Let characters argue about the dishes when the real fight is about the move. Trust the reader to feel it."],
+ ex:["On the nose","'I'm scared you'll leave me like Dad did.'","Subtext","'You packed the big suitcase.' 'It's a work trip.' 'For three days.'"],
+ tr:"Write a conversation where two people are really talking about something serious, but neither mentions it directly."},
+{t:"Wants and fears",s:"A character comes alive when we know what they want and what they're afraid of.",
+ h:["Want drives action. Fear creates resistance. Put them in conflict (she wants to be seen, but is terrified of being judged) and you have a character who has to choose.","Most interesting choices happen right where a want and a fear collide."],
+ ex:["Flat","Carla was a waitress who liked to sing.","Alive","Carla wanted to sing at open mic night more than anything, and she'd signed up four times without once staying to hear her name called."],
+ tr:"Invent a character in three lines: what they want, what they fear, and one moment where both pull at once. Then write that moment."},
+{t:"Character through action",s:"What people do tells us more than what they say about themselves.",
+ h:["A character who claims to be generous but tips two dollars on a big bill is more interesting than one we're simply told is cheap.","Choose actions under pressure. Easy choices reveal little; hard ones reveal everything."],
+ ex:["Told","Grandpa was a kind man.","Shown","Grandpa kept a jar of dog treats in his truck for every dog on the route, and he knew all their names."],
+ tr:"Show a character's best and worst quality in one scene, through what they do, not what they say."},
+{t:"Distinct voices",s:"Each character should sound like nobody else.",
+ h:["Voice comes from word choice, sentence length, rhythm, what they notice and what they avoid. A nervous talker rambles. A drill sergeant clips. A teenager deflects.","Test it: cover the tags. Can you still tell who's talking?"],
+ ex:["Same voice","'I don't think we should go.' 'I don't think so either.'","Distinct","'Hard pass. Hard, hard pass.' 'Sweetheart, I've been saying that since Tuesday.'"],
+ tr:"Write a scene with three characters at a dinner table. Give each one a speech habit. No tags at all. Make it clear who's talking."},
+{t:"Point of view: pick your camera",s:"Choose whose eyes we're behind and how close we stand.",
+ h:["First person (I) feels intimate and limited to what the narrator knows. Third person (she, he) can stand close or pull back. Each choice changes what the reader can know and feel.","Ask: whose story is this? Who has the most to lose in this scene?"],
+ ex:["Distant third","The family arrived at the reunion in the afternoon.","Close first","I counted twelve cousins before I found one I actually liked."],
+ tr:"Write the same short moment twice: once in first person, once in third. Notice what each version lets you do."},
+{t:"Close third",s:"Write in third person, but let the character's thoughts and words color the narration.",
+ h:["In close third, the narration borrows the character's vocabulary and attitude. You don't need 'she thought'; the sentences themselves sound like her.","This gives you the intimacy of first person with the flexibility of third."],
+ ex:["Distant","He thought the meeting was a waste of time.","Close third","Another meeting. Forty minutes of Greg saying 'circle back' like it was a real thing people did."],
+ tr:"Write a paragraph in close third from inside someone very different from you (a grumpy retiree, a hyper six-year-old). No 'he thought' or 'she felt'."},
+{t:"Stay in one head",s:"Within a scene, stick to one point-of-view character.",
+ h:["Jumping between characters' thoughts mid-scene (head-hopping) blurs the reader's footing and kills suspense.","Your POV character can only guess what others think, from what they see and hear. Those guesses can be wrong, which is useful."],
+ ex:["Head-hopping","Ann was furious. Bill thought she was overreacting.","One head","Ann was furious. Bill wouldn't meet her eyes, which meant he thought she was overreacting again."],
+ tr:"Write a scene of a couple disagreeing, entirely from one person's head. Show what the other feels only through what can be seen and heard."},
+{t:"Ground the scene",s:"Tell the reader where and when we are early, in a line or two.",
+ h:["Readers get anxious floating in white space. In the first few lines of a scene, anchor them: a place, a time, a body in that place.","Do it fast and through the character's attention, not a weather report."],
+ ex:["Floating","'We need to talk,' she said. 'About what?' he asked.","Grounded","The diner was empty except for a trucker asleep in the corner booth. 'We need to talk,' she said."],
+ tr:"Write the first three sentences of five different scenes. Ground each one in a place and time without starting with the weather."},
+{t:"The image",s:"In poetry, a single clear picture can carry the whole feeling.",
+ h:["An image is something a reader can see, hear, touch, smell or taste. Strong poems lean on images instead of explaining their feelings.","Put the reader in front of the thing. Let the feeling come off it like heat."],
+ ex:["Explained","I miss my grandmother so much.","Image","Her reading glasses / still folded on the windowsill, / facing the yard."],
+ tr:"Write a short poem about someone you miss using only images. No feeling words at all."},
+{t:"Line breaks",s:"Where a line ends changes what the reader notices and feels.",
+ h:["The end of a line is a tiny pause and a spotlight. The last word of a line gets extra weight. Breaking in an unexpected place can create a double meaning or a jolt.","Try breaking on strong words (nouns and verbs), not on 'the' or 'and'. Read it aloud to feel the pauses."],
+ ex:["Prose chopped up","I waited for the bus / in the rain and / it never came.","Breaks with purpose","I waited. The bus / never came. The rain / did."],
+ tr:"Write a four-sentence paragraph about waiting. Then turn it into a poem three different ways, breaking the lines differently each time."},
+{t:"Sound",s:"Repeat sounds on purpose: alliteration, assonance and rhyme make language sing.",
+ h:["Alliteration repeats starting sounds (slick, slow, silver). Assonance repeats vowel sounds (the low road home). Hard sounds (k, t, d) feel sharp; soft ones (l, m, s) feel smooth.","Sound should match meaning. A poem about a fight shouldn't sound like a lullaby."],
+ ex:["Flat sound","The river went past the town slowly.","Sound on purpose","The slow river slid its silver past the mill."],
+ tr:"Write two short poems about the same thing: one using only harsh sounds, one using only soft sounds."},
+{t:"Fresh comparisons",s:"A good metaphor or simile surprises the reader and still feels true.",
+ h:["'Cold as ice' gives the reader nothing new. A fresh comparison comes from your own world and fits the character who's thinking it.","Keep comparisons short, and don't stack three in a row."],
+ ex:["Worn out","The baby was as cute as a button.","Fresh","The baby slept with both fists up, like a tiny boxer between rounds."],
+ tr:"Write ten comparisons for one thing (fog, a hangover, Monday morning). Cross out the first five. Use the best of the rest in a short paragraph."},
+{t:"Hunt down clichés",s:"Phrases you've heard a thousand times make readers skim.",
+ h:["Clichés (heart pounding, blood ran cold, time stood still) aren't wrong, they're just invisible. Readers' eyes slide over them.","Clichés hide in plot and character too: the wise old mentor, waking up from a dream. Ask what really happens to a real person."],
+ ex:["Cliché","My heart was pounding out of my chest.","Fresh","I could feel my pulse in my teeth."],
+ tr:"Write a paragraph about a scary moment using as many clichés as you can. Then rewrite it with zero."},
+{t:"Opening lines",s:"Your first line should raise a question the reader needs answered.",
+ h:["A strong opening drops us into something already happening, hints at trouble, or gives a voice we want to keep listening to.","Avoid starting with waking up, weather, or a long description. Start close to the change."],
+ ex:["Slow","It was a sunny morning in the small town of Millbrook.","Hooked","The morning they found the car in the lake, my mother made pancakes like nothing was wrong."],
+ tr:"Write ten first lines for ten different stories. Star the two you'd most want to keep reading."},
+{t:"Scene vs. summary",s:"Slow down for moments that matter. Summarize the rest.",
+ h:["A scene plays out moment by moment, with dialogue and action. Summary covers time quickly: 'For three weeks, they barely spoke.'","Use scenes for turning points and summary to get between them. A story that's all scene is exhausting; all summary feels distant."],
+ ex:["Summary","They had a big fight and broke up.","Scene","'Keep the dog,' he said, and set the leash on the counter like it was a key."],
+ tr:"Write one paragraph that summarizes a year of someone's life. Then pick the single most important minute of that year and write it as a scene."},
+{t:"Pacing",s:"Control speed with sentence length, white space and how much detail you give.",
+ h:["Short sentences, short paragraphs and quick action speed things up. Long sentences, detail and thoughts slow things down.","Slow down at the biggest moments so the reader can feel them. Speed up through travel, routine and anything the reader can guess."],
+ ex:["Too fast","He saw the dog in the road, slammed the brakes and missed it.","Slowed for impact","The dog stopped in the road and looked at him. He stood on the brake. The tires shrieked. For a long second there was only the smell of rubber, and then the dog trotted off, unbothered."],
+ tr:"Write a near-miss moment (a fall, a crash, a dropped phone) and stretch three seconds into a full paragraph."},
+{t:"Tension and stakes",s:"Readers keep reading when something could be lost.",
+ h:["Stakes answer: what happens if this goes wrong? Tension is the reader's worry about it. Even small stakes (embarrassment, a lost tip) work if they matter to the character.","Raise stakes by making them personal, adding a clock, or taking away the easy way out."],
+ ex:["No stakes","Sam had to give a speech at work.","Stakes","Sam had to give the speech, and his boss had made it clear the promotion depended on it. He had four minutes, and his notes were in the car."],
+ tr:"Write a scene about something ordinary (cooking dinner, parallel parking) and make the stakes feel huge."},
+{t:"Obstacles",s:"Don't let characters get what they want easily. Make them work for it.",
+ h:["Conflict is a want meeting resistance. The resistance can be a person, nature, a system or the character's own fear.","Try 'yes, but' and 'no, and': they get it, but it costs something; or they fail, and things get worse."],
+ ex:["Too easy","She asked for the day off and her boss said yes.","Obstacle","Her boss said yes, but only if she covered Saturday, which was her daughter's recital."],
+ tr:"Write a scene where a character tries three different ways to get something and fails each time, a little worse."},
+{t:"Action and reaction",s:"After something big happens, give the character a moment to react, think and decide.",
+ h:["Stories breathe in a rhythm: something happens (action), then the character feels it, thinks it through, and chooses what to do next (reaction).","Skip the reaction and characters feel like robots. Skip the action and nothing happens."],
+ ex:["No reaction","He got fired. The next day he went to the beach.","With reaction","He sat in the parking lot for an hour with the box on the passenger seat. Then he started the car and drove west, toward the water, because it was the only direction that didn't lead home."],
+ tr:"Write a character getting big news, then write the next hour: what they feel, what they think and what they decide."},
+{t:"Interiority",s:"Let us hear what your character thinks, so we feel close to them.",
+ h:["Interiority is the inner life: thoughts, memories, judgments and private reactions. It's where readers bond with a character.","Keep it in the character's voice, and tie it to what's happening right now. A thought should change how we see the moment."],
+ ex:["Outside only","She smiled and said thanks for the gift.","With interiority","She smiled and said thanks. A scented candle. Again. Eleven years, and he still thought she was someone who liked vanilla."],
+ tr:"Write a scene where a character is polite out loud and brutally honest in their head."},
+{t:"Emotion without naming it",s:"Give the reader the object, the gesture, the image, and let the feeling arrive on its own.",
+ h:["Instead of writing 'he was heartbroken', give the reader something that carries the heartbreak: the second toothbrush still in the cup, the voicemail he won't delete.","The more the feeling matters, the more you should trust an image to hold it."],
+ ex:["Named","She was devastated after the miscarriage.","Carried","She folded the tiny onesie back into the bag, the tags still on, and put it on the top shelf where she wouldn't have to see it."],
+ tr:"Write about a strong emotion through one object. Never name the emotion."},
+{t:"Backstory: drip, don't dump",s:"Give the past in small doses, only when the reader needs it.",
+ h:["Long flashbacks and history lessons in chapter one stall the story. Readers can wait for answers; questions keep them reading.","Slip backstory in a line at a time, when the present moment touches it."],
+ ex:["Dump","Ten years ago, Jake's brother had died in a car accident, and Jake had blamed himself ever since because he had been driving.","Drip","Jake still didn't drive at night. He let Lisa think it was his eyes."],
+ tr:"Write a scene where a character's painful past matters, but give it away in no more than two short lines."},
+{t:"Setups and payoffs",s:"Plant something early so it can pay off later.",
+ h:["If the gun is on the wall in act one, it should go off by act three. Setups make endings feel earned instead of convenient.","Plant lightly so readers notice but don't guess. Pay off with a twist on what they expected."],
+ ex:["No setup","Suddenly she remembered she knew karate.","Setup and payoff","(Early) She'd quit karate the week before her black belt. (Later) Her body remembered the move before she did."],
+ tr:"Write a short scene that plants an ordinary object. Then write a later scene where that object changes everything."},
+{t:"End scenes with a hook",s:"Leave each scene with a question, a turn or a line that pulls the reader forward.",
+ h:["Scenes often end too late, after the energy is gone. End on the decision, the reveal, the door opening, not on the character going to bed.","The last line of a scene is valuable real estate. Make it work."],
+ ex:["Fizzles","After that they went home and went to sleep.","Hooks","She was halfway up the stairs when she realized the front door had been unlocked all along."],
+ tr:"Write the last three lines of five different scenes. Make each one impossible to stop reading after."},
+{t:"Endings",s:"A good ending feels surprising and inevitable at the same time.",
+ h:["Endings should answer the story's main question, even if the answer is 'no' or 'not yet'. They often echo the opening, changed.","Resist explaining the lesson. End on an image or action and let it resonate."],
+ ex:["Explains","And that's how Mia learned that family is what really matters.","Resonates","Mia set a fourth plate on the table, even though no one had asked her to."],
+ tr:"Take a story idea you have and write three different possible last paragraphs: happy, sad and bittersweet."},
+{t:"Theme without preaching",s:"Let meaning grow out of what happens, not out of a speech.",
+ h:["Theme is what a story is about underneath: forgiveness, the cost of ambition, what we owe our parents. Characters who announce the theme turn a story into a lecture.","Show the theme through choices and consequences. Let readers draw the conclusion."],
+ ex:["Preaching","'Money can't buy happiness,' he realized.","Through story","He sold the farm for more than his father ever made, then drove past it every Sunday for the rest of his life."],
+ tr:"Pick a theme (honesty, home, pride). Write a short scene that explores it without a single character stating it."},
+{t:"Motifs",s:"Repeat an image or object through a piece so it gathers meaning each time.",
+ h:["A motif is an image that returns: a song, a color, a phrase, a kind of weather. Each time it comes back, it carries more weight.","Change it a little each time so it tracks how the character is changing."],
+ ex:["Once","There was a jacket on the hook.","Motif","(Start) His jacket on the hook. (Middle) She moved his jacket to the closet. (End) She wore his jacket to the funeral."],
+ tr:"Write three very short scenes from one relationship. Use the same object in all three, meaning something different each time."},
+{t:"Compression",s:"In a poem, every word has to pull its weight.",
+ h:["Poetry is language under pressure. Cut words that only connect or explain, and let images sit side by side.","Try cutting a draft in half. What's left is often the poem."],
+ ex:["Loose","When I look out my window in the early morning, I can see that there is frost on the grass.","Compressed","Morning: / the lawn / gone silver."],
+ tr:"Write ten loose sentences about your morning. Then shrink them into a poem of no more than twenty words."},
+{t:"Rhythm and stress",s:"Every word has a beat. Learn to hear da-DUM.",
+ h:["English words have stressed and unstressed syllables: to-DAY, WIN-dow, a-LONE. A pattern of stresses gives a line its rhythm.","The most common one is the iamb: da-DUM. Five in a row is iambic pentameter, the sonnet's heartbeat. Clap it out as you read."],
+ ex:["Bumpy","I sat in the old chair by the window waiting.","Steady da-DUM","I SAT be-SIDE the WIN-dow, WAIT-ing STILL."],
+ tr:"Write four lines with the da-DUM beat (about 10 syllables each). Then break the rhythm once on purpose, where something surprising happens."},
+{t:"Revise by reading aloud",s:"Your ear catches what your eye skips.",
+ h:["Reading aloud reveals clunky rhythm, repeated words, missing words and dialogue nobody would ever say.","Mark every place you stumble or get bored. Those are your edits. (The hub's Read aloud button is perfect for this.)"],
+ ex:["On the page","She went to the store and she bought some bread and she went home.","After reading aloud","She bought bread and went home."],
+ tr:"Write for five minutes on anything. Then read it aloud (or use Read aloud) and fix three places where your ear tripped."},
+{t:"Cut ten percent",s:"Almost every draft gets better when it gets shorter.",
+ h:["First drafts are full of throat-clearing: warm-up sentences, repeats, things said twice in different ways.","Aim to cut one word in ten. Start with 'just', 'really', 'very', 'started to', 'began to', and any sentence that explains what the last one showed."],
+ ex:["Draft","She started to slowly realize that she was actually really very tired.","Cut","She was exhausted."],
+ tr:"Write a 100-word paragraph. Then cut it to exactly 90 words without losing anything important."},
+{t:"See the big picture",s:"Before fixing sentences, check that the story works as a whole.",
+ h:["Big revision comes before small editing. Ask: what does each scene do? What does the main character want, and do they change?","Try a reverse outline: one line per scene, written after the draft. Gaps and repeats jump out."],
+ ex:["Small fix","Changing 'big' to 'huge'.","Big picture","Realizing scenes 3 and 5 do the same job, and cutting one."],
+ tr:"Take any story or idea you have and write a one-line summary for each scene or section. Circle the weakest one and write what it needs."},
+{t:"Description in motion",s:"Blend description into action so the story keeps moving.",
+ h:["Long blocks of description stop the story. Instead, let the character move through the space and touch things.","Describe what the character uses, bumps into, notices because it matters right now."],
+ ex:["Frozen","The kitchen was small with yellow walls, a dented fridge and a window over the sink.","In motion","She squeezed past the dented fridge and filled the kettle at the sink, watching the neighbor's porch light through the window."],
+ tr:"Describe a room only through a character doing something in it (cooking, searching, cleaning up after a party)."},
+{t:"Humor",s:"Funny comes from surprise, specifics and timing.",
+ h:["Jokes work on surprise: the reader expects one thing and gets another. Specific details are funnier than general ones (a goose, not a bird).","Put the funniest word at the end of the sentence. Underreact to something huge, or overreact to something tiny."],
+ ex:["Not funny","My toddler made a big mess in the kitchen.","Funny","My toddler has discovered that flour is just indoor snow, and she will not be taking questions."],
+ tr:"Write a short scene about a disaster at home and make it funny using the rule of three: two normal things, then one surprising one."},
+{t:"Tone and mood",s:"Word choice sets the feeling of a scene before anything happens.",
+ h:["The same events can feel cozy, eerie or sad depending on the details and words you pick. Mood is the reader's feeling; tone is the writer's attitude.","Choose details that point one way. Mixed signals muddy the mood."],
+ ex:["Cozy","Snow piled against the windows while the soup bubbled.","Eerie","Snow had buried the windows, and the soup kept bubbling in the empty house."],
+ tr:"Describe the same place (a park at night, a hospital hallway) twice: once comforting, once creepy. Change only the details and words."},
+{t:"The turn in a personal essay",s:"A personal piece needs a moment where your understanding shifts.",
+ h:["A personal essay or Substack post isn't just what happened. It's what you understood then, versus what you understand now.","Look for the turn: the moment the story stops being about the event and starts being about what it meant."],
+ ex:["Just events","I moved across the country, found an apartment and started a new job.","With a turn","I moved to get away from my hometown. It took three years and two apartments to see I'd packed it in the boxes with everything else."],
+ tr:"Write about a small event from your life. Then add one paragraph that begins 'What I didn't understand then was…'"},
+{t:"Specific time and place",s:"Pin a story to a real time and place, and it feels lived in.",
+ h:["Not 'a city' but Omaha in a February ice storm. Not 'a long time ago' but the summer gas hit two dollars. Real particulars give texture and trust.","Use details only someone who was there would know."],
+ ex:["Anywhere","It was a hot day at the fair.","Pinned","It was the last Saturday of the county fair, ninety-eight degrees, and the funnel cake line was longer than the one for the Zipper."],
+ tr:"Write a memory from childhood, and include at least five details that pin it to that exact year and place."},
+{t:"Write the body",s:"Emotions live in the body. Put them there on the page.",
+ h:["Fear tightens the stomach; grief makes limbs heavy; joy can make you clumsy. Physical sensation makes a feeling believable.","Avoid the stock ones (heart racing, butterflies). Find the specific, odd thing a body does."],
+ ex:["Stock","She was scared and her heart raced.","In the body","Her hands went cold and stupid; she couldn't get the key into the lock."],
+ tr:"Write a moment of intense emotion only through physical sensation. Find at least one reaction you've never read before."},
+{t:"Character arc",s:"Over a story, a character should change, or clearly refuse to.",
+ h:["An arc moves a character from one belief to another: from 'I have to do it all myself' to 'I can ask for help'. The plot pushes them there.","Show the starting point clearly, test it with pressure, and show the change in a choice, not a speech."],
+ ex:["No arc","He was stubborn at the start and stubborn at the end, and nothing tested it.","Arc","He never asked for directions. In the last scene, lost in the rain with his son, he rolled down the window."],
+ tr:"Sketch a character in three lines: who they are at the start, the moment that tests them, who they are at the end. Then write the test."},
+{t:"Show, don't tell + STAMP",s:"Revisit the basics: build one moment with both tools at once.",
+ h:["Six months in, go back to the start. Showing means giving evidence; STAMP gives you five kinds of evidence: Senses, Thoughts, Actions, Meaning, Particulars.","Notice how much easier this is now than in week one."],
+ ex:["Telling","He was proud of his son.","Showing with STAMP","He kept the crayon drawing in his wallet, behind his military ID, and took it out at every stoplight."],
+ tr:"Write a moment of pride, fear or relief. Use all five STAMP tools and never name the feeling. Compare it with what you wrote in your first weeks."},
+{t:"Your voice",s:"Voice is how you sound when you stop trying to sound like a writer.",
+ h:["Voice is your word choice, your rhythm, your humor, what you notice and what you care about. It comes out when you write the way you talk at your most honest.","Read your favorite pieces from this year. What do they have in common? That's your voice. Do more of it."],
+ ex:["Trying to sound like a writer","The ephemeral nature of time weighed upon my consciousness.","Sounding like you","I blinked, and my kids could open the fridge by themselves."],
+ tr:"Write a page about why you write, exactly the way you'd say it to a friend. No fancy words. Then read it aloud."}
+];
+
+</script>
+<script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -557,7 +1222,7 @@ const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IC[n]||''}<
 let S;
 function newDoc(title,html=''){const id=uid();S.docs[id]={id,title,html,updated:Date.now(),snaps:[],caret:0};return id}
 function seed(){
- S={v:1,docs:{},books:[],shelves:{stories:[],substack:[],scripts:[]},note:'',noteAt:0,inbox:[],next:{video:'',post:''},last:null,
+ S={v:1,docs:{},books:[],shelves:{stories:[],poems:[],substack:[],scripts:[]},note:'',noteAt:0,inbox:[],next:{video:'',post:''},last:null,
   prefs:{night:false,fs:20,meas:'36em',wc:false,tw:true,pSpeed:5,pSize:52,pMirror:false,pLine:true},ui:{shelf:'books',book:null,doc:null}};
  const sc=newDoc('Opening scene');
  S.books.push({id:uid(),title:'My book',parts:[{id:uid(),title:'Part one',chapters:[{id:uid(),title:'Chapter 1',scenes:[sc]}]}]});
@@ -566,7 +1231,7 @@ function seed(){
 function load(){let d=null;try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){}
  if(d&&d.v===1){const p=S;S=d}else seed();
  const base={night:false,fs:20,meas:'36em',wc:false,tw:true,pSpeed:5,pSize:52,pMirror:false,pLine:true};
- S.prefs={...base,...S.prefs};S.ui={shelf:'books',book:null,doc:null,...S.ui};if(!S.ws||!S.ws.items)wsSeed();S.ws.tl=S.ws.tl||[];studioInit();}
+ S.prefs={...base,...S.prefs};S.shelves.poems=S.shelves.poems||[];S.colls=S.colls||[];S.ui={shelf:'books',book:null,doc:null,...S.ui};if(!S.ws||!S.ws.items)wsSeed();S.ws.tl=S.ws.tl||[];studioInit();}
 let saveT=0;
 function saveNow(){clearTimeout(saveT);saveT=0;try{localStorage.setItem(KEY,JSON.stringify(S));status('Saved')}catch(e){status('Not saved');toast('This device would not save. Copy your words somewhere safe.')}}
 function save(quiet){if(!quiet)status('Saving…');if(!saveT)saveT=setTimeout(saveNow,250)}
@@ -579,7 +1244,7 @@ const flat=h=>{const d=document.createElement('div');d.innerHTML=h||'';return d.
 const wc=t=>(t.match(/\S+/g)||[]).length;
 const est=d=>{const m=Math.max(1,Math.round(wc(plain(d.html))/150));return m+' min'};
 function ago(t){const d=new Date(t),n=new Date(),days=Math.round((new Date(n.toDateString())-new Date(d.toDateString()))/864e5),tm=d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});return days===0?'today, '+tm:days===1?'yesterday, '+tm:d.toLocaleDateString([],{month:'short',day:'numeric'})}
-const SHN={stories:'Short stories',substack:'Substack',scripts:'Scripts'};
+const SHN={stories:'Short stories',poems:'Poetry',substack:'Substack',scripts:'Scripts'};
 function whereIs(id){for(const b of S.books)for(const p of b.parts)for(const c of p.chapters)if(c.scenes.includes(id))return{shelf:'books',book:b.id,label:`${b.title} › ${p.title} › ${c.title}`,arr:c.scenes};
  for(const k in S.shelves)if(S.shelves[k].includes(id))return{shelf:k,label:SHN[k],arr:S.shelves[k]};return{shelf:'',label:'',arr:null}}
 const book=()=>S.books.find(b=>b.id===S.ui.book);
@@ -591,7 +1256,7 @@ function sheet(html,after){const s=$('#sheet');s.innerHTML=html;s.classList.add(
 function closeSheet(){$('#sheet').classList.remove('on');$('#scrim').style.display='none'}
 function askText(title,val,ok){sheet(`<h2>${esc(title)}</h2><input id="askIn" value="${esc(val)}" style="margin:14px 0"><div class="row"><button class="btn pri" id="askOk">Save</button><button class="btn ghost" data-act="close">Cancel</button></div>`,()=>{const i=$('#askIn');i.focus();i.select();const f=()=>{const v=i.value.trim();if(v){closeSheet();ok(v)}};$('#askOk').onclick=f;i.onkeydown=e=>{if(e.key==='Enter')f()}})}
 function confirmDel(name,yes){sheet(`<h2>Delete “${esc(name)}”?</h2><p class="sub">This can't be undone.</p><div class="row"><button class="btn pri" id="cfY">Delete</button><button class="btn ghost" data-act="close">Keep it</button></div>`,()=>{$('#cfY').onclick=()=>{closeSheet();yes()}})}
-function applyPrefs(){const r=document.documentElement.style;r.setProperty('--fs',S.prefs.fs+'px');r.setProperty('--meas',S.prefs.meas);document.body.classList.toggle('night',!!S.prefs.night);$('meta[name=theme-color]').setAttribute('content',S.prefs.night?'#1b1712':'#f3ede1')}
+function applyPrefs(){typeof gutSoon==='function'&&setTimeout(gutSoon,0);const r=document.documentElement.style;r.setProperty('--fs',S.prefs.fs+'px');r.setProperty('--meas',S.prefs.meas);document.body.classList.toggle('night',!!S.prefs.night);$('meta[name=theme-color]').setAttribute('content',S.prefs.night?'#1b1712':'#f3ede1')}
 function item(id,title,sub,kind){return `<div class="item srt" data-id="${esc(id)}"><span class="grip" aria-label="Drag to reorder">${ic('grip')}</span><button class="open" data-open="${kind}:${esc(id)}"><b>${esc(title||'Untitled')}</b><small>${esc(sub)}</small></button><button class="more" data-more="${kind}:${esc(id)}" aria-label="Rename or delete">${ic('more')}</button></div>`}
 
 /* drag to reorder: each box only moves its own direct children */
@@ -639,7 +1304,7 @@ $('#nxV').addEventListener('input',e=>{S.next.video=e.target.value;save(1)});
 $('#nxP').addEventListener('input',e=>{S.next.post=e.target.value;save(1)});
 
 /* ---------- Write ---------- */
-const SH=[['books','Book'],['stories','Short stories']];
+const SH=[['books','Book'],['stories','Short stories'],['poems','Poetry']];
 R.write=()=>{const k=S.ui.shelf;
  $('#tabs').innerHTML=SH.map(([id,l])=>`<button class="${id===k?'on':''}" data-act="shelf" data-k="${id}">${l}</button>`).join('');
  let h;if(k==='books')h=S.books.map(b=>{const n=b.parts.reduce((a,p)=>a+p.chapters.length,0);return item(b.id,b.title,`${b.parts.length} part${b.parts.length===1?'':'s'} · ${n} chapter${n===1?'':'s'}`,'book')}).join('');
@@ -651,20 +1316,22 @@ R.write=()=>{const k=S.ui.shelf;
 R.book=()=>{const b=book();$('#bookTitle').textContent=b.title;
  $('#parts').innerHTML=b.parts.map(p=>`<section class="part srt" data-id="${p.id}"><div class="head"><span class="grip" aria-label="Drag part">${ic('grip')}</span><button class="ttl" data-more="part:${p.id}">${esc(p.title)}</button><button class="more" data-more="part:${p.id}" aria-label="Rename or delete">${ic('more')}</button></div>
   <div class="chaps">${p.chapters.map(c=>`<div class="chap srt" data-id="${c.id}"><div class="head"><span class="grip" aria-label="Drag chapter">${ic('grip')}</span><button class="ttl" data-more="chap:${c.id}">${esc(c.title)}</button><button class="more" data-more="chap:${c.id}" aria-label="Rename or delete">${ic('more')}</button></div>
-   <div class="scenes">${c.scenes.filter(id=>S.docs[id]).map(id=>item(id,S.docs[id].title,'Scene · edited '+ago(S.docs[id].updated),'doc')).join('')}<button class="add" data-act="addScene" data-c="${c.id}">+ Scene</button></div></div>`).join('')}<button class="add" data-act="addChap" data-p="${p.id}">+ Chapter</button></div></section>`).join('')||'<p class="empty">No parts yet.</p>';
+   <div class="scenes">${c.scenes.filter(id=>S.docs[id]).map(id=>item(id,S.docs[id].title,(isFin(S.docs[id])?'✓ Ready for edit · ':'Scene · ')+'edited '+ago(S.docs[id].updated),'doc')).join('')}<button class="add" data-act="addScene" data-c="${c.id}">+ Scene</button></div></div>`).join('')}<button class="add" data-act="addChap" data-p="${p.id}">+ Chapter</button></div></section>`).join('')||'<p class="empty">No parts yet.</p>';
  sortable($('#parts'),ids=>{b.parts=ids.map(i=>b.parts.find(p=>p.id===i));save()});
  $$('#parts .chaps').forEach(box=>{const p=b.parts.find(x=>x.id===box.closest('.part').dataset.id);sortable(box,ids=>{p.chapters=ids.map(i=>p.chapters.find(c=>c.id===i));save()})});
  $$('#parts .scenes').forEach(box=>{const f=findChap(box.closest('.chap').dataset.id);sortable(box,ids=>{f.c.scenes=ids;save()})})};
 
 function rerender(){R[cur]&&R[cur]()}
-function moreSheet(k,id){if(k==='post')return postMore(id);let o;if(k==='book')o=S.books.find(x=>x.id===id);else if(k==='doc')o=S.docs[id];else if(k==='part')o=book()&&book().parts.find(p=>p.id===id);else if(k==='chap')o=(findChap(id)||{}).c;if(!o)return;
+function moreSheet(k,id){if(k==='post')return postMore(id);let o;if(k==='book')o=S.books.find(x=>x.id===id);else if(k==='doc')o=S.docs[id];else if(k==='part')o=book()&&book().parts.find(p=>p.id===id);else if(k==='chap')o=(findChap(id)||{}).c;else if(k==='coll')o=coll(id);if(!o)return;
  const name=o.title||'Untitled';
- sheet(`<h2>${esc(name)}</h2><div class="list"><button class="btn" id="mR">Rename</button><button class="btn" id="mD">Delete</button><button class="btn ghost" data-act="close">Cancel</button></div>`,()=>{
+ sheet(`<h2>${esc(name)}</h2><div class="list">${k==='book'?`<button class="btn" id="mF">${o.fin?'Move back to Drafts':'The whole book is finished'}</button>`:''}<button class="btn" id="mR">Rename</button><button class="btn" id="mD">Delete</button><button class="btn ghost" data-act="close">Cancel</button></div>${k==='coll'?'<p class="fhint" style="margin-top:10px">Deleting a collection keeps the poems.</p>':''}`,()=>{
+  if($('#mF'))$('#mF').onclick=()=>{o.fin=!o.fin;save();closeSheet();toast(o.fin?'Moved to Finished. Well done.':'Moved back to Drafts.');rerender()};
   $('#mR').onclick=()=>askText('Rename',name,v=>{o.title=v;save();rerender()});
   $('#mD').onclick=()=>confirmDel(name,()=>{delThing(k,id,o);save();rerender()})})}
-function delDoc(id){const w=whereIs(id);if(w.arr){const i=w.arr.indexOf(id);if(i>-1)w.arr.splice(i,1)}delete S.docs[id];if(S.last&&S.last.doc===id)S.last=null}
+function delDoc(id){(S.colls||[]).forEach(c=>{c.poems=c.poems.filter(p=>p!==id)});const w=whereIs(id);if(w.arr){const i=w.arr.indexOf(id);if(i>-1)w.arr.splice(i,1)}delete S.docs[id];if(S.last&&S.last.doc===id)S.last=null}
 function delThing(k,id,o){
  if(k==='doc')delDoc(id);
+ else if(k==='coll')S.colls=S.colls.filter(c=>c.id!==id);
  else if(k==='chap'){const f=findChap(id);f.c.scenes.slice().forEach(delDoc);f.p.chapters=f.p.chapters.filter(c=>c.id!==id)}
  else if(k==='part'){const b=book();o.chapters.forEach(c=>c.scenes.slice().forEach(delDoc));b.parts=b.parts.filter(p=>p.id!==id)}
  else if(k==='book'){o.parts.forEach(p=>p.chapters.forEach(c=>c.scenes.slice().forEach(delDoc)));S.books=S.books.filter(b=>b.id!==id)}}
@@ -682,7 +1349,7 @@ function keepCaretInView(){const s=getSelection();if(!s.rangeCount)return;const 
 function blankCheck(){ed.classList.toggle('blank',!ed.textContent.trim()&&!ed.querySelector('li,h2'))}
 function updWC(){$('#wc').textContent=S.prefs.wc&&edDoc?wc(plain(edDoc.html))+' words ·':''}
 R.editor=()=>{const d=S.docs[S.ui.doc];edDoc=d;S.last={doc:d.id};
- ed.innerHTML=d.html||'';$('#edTitle').value=d.title||'';const w=whereIs(d.id);$('#edWhere').textContent=w.label;$('#edPrompt').hidden=w.shelf!=='scripts';$('#edPost').hidden=w.shelf!=='substack';
+ ed.innerHTML=d.html||'';$('#edTitle').value=d.title||'';const w=whereIs(d.id);$('#edWhere').textContent=w.label;$('#edPrompt').hidden=w.shelf!=='scripts';$('#edPost').hidden=w.shelf!=='substack';readyBtn();poemSetup();
  blankCheck();updWC();status('Saved');tick();const sn=S.note&&S.noteSeen!==S.noteAt;$('#edNote').hidden=!sn;if(sn)$('#edNoteTxt').textContent=S.note;$('.page').scrollTop=0;
  requestAnimationFrame(()=>{if(!d.html&&(!d.title||/^New |^Untitled/.test(d.title))){$('#edTitle').focus();$('#edTitle').select()}else{setCaret(ed,d.caret||0);keepCaretInView()}})};
 document.execCommand('defaultParagraphSeparator',false,'p');
@@ -692,7 +1359,7 @@ $('#edTitle').addEventListener('input',e=>{edDoc.title=e.target.value;edDoc.upda
 $('#edTitle').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();setCaret(ed,edDoc.caret||0)}});
 document.addEventListener('selectionchange',()=>{if(cur!=='editor'||!edDoc)return;const o=caretOff(ed);if(o!=null&&o!==edDoc.caret){edDoc.caret=o;save(1)}});
 $('.etb').addEventListener('pointerdown',e=>{if(e.target.closest('[data-f]'))e.preventDefault()});
-function leaveEditor(){document.body.classList.remove('focus');saveNow();
+function leaveEditor(){document.body.classList.remove('focus','poem','pcenter');raStop();saveNow();
  if(edDirty){edDirty=false;sheet(`<h2>Leave a note for next time?</h2><p class="sub">One line for future you. It waits on your Desk.</p><textarea id="noteIn" placeholder="Next time: …"></textarea><div class="row" style="margin-top:12px"><button class="btn pri" data-act="noteSave">Save note</button><button class="btn ghost" data-act="close">Skip</button></div>`,()=>$('#noteIn').focus())}}
 
 /* sprint timer */
@@ -746,7 +1413,8 @@ const A={
  noteClear(){S.note='';save(1);closeSheet();R.desk()},
  shelf(t){S.ui.shelf=t.dataset.k;save(1);R.write()},
  newItem(){const k=S.ui.shelf;if(k==='books')return askText('Name your new book','',v=>{S.books.push({id:uid(),title:v,parts:[{id:uid(),title:'Part one',chapters:[{id:uid(),title:'Chapter 1',scenes:[]}]}]});save();R.write()});
-  const id=newDoc('Untitled');S.shelves[k].unshift(id);openDoc(id)},
+  if(k==='poems'&&foldOf(k)==='c')return askText('Name your collection','',v=>{S.colls.push({id:uid(),title:v,poems:[]});save();R.write()});
+  setFold(k,'d');const id=newDoc('Untitled');S.shelves[k].unshift(id);openDoc(id)},
  renBook(){const b=book();askText('Rename book',b.title,v=>{b.title=v;save();R.book()})},
  addPart(){const b=book();b.parts.push({id:uid(),title:'New part',chapters:[{id:uid(),title:'Chapter 1',scenes:[]}]});save();R.book()},
  addChap(t){const p=book().parts.find(x=>x.id===t.dataset.p);p.chapters.push({id:uid(),title:'Chapter '+(p.chapters.length+1),scenes:[]});save();R.book()},
@@ -758,9 +1426,9 @@ const A={
   sheet(`<h2>Writing sprint</h2><p class="sub">Write until the soft chime. Nothing else happens.</p><div class="row"><button class="btn pri" data-act="sprintGo" data-m="15">15 minutes</button><button class="btn pri" data-act="sprintGo" data-m="25">25 minutes</button></div><span class="lbl" style="margin-top:20px">Or pick your own</span><div class="row"><input id="sprMin" type="number" inputmode="numeric" min="1" max="180" value="10" style="width:100px"><span>minutes</span><button class="btn" data-act="sprintGo">Start</button></div>`)},
  sprintGo(t){const m=+(t.dataset.m||$('#sprMin').value)||0;if(m<1)return;audio();sprint={end:Date.now()+m*6e4};closeSheet();tick();setCaret(ed,edDoc.caret||0)},
  sprintStop(){sprint=null;tick();closeSheet()},
- snaps(){const d=edDoc;sheet(`<h2>Snapshots</h2><p class="sub">Saved copies of this page. Bring any of them back at any time.</p><div class="row"><input id="snapLbl" placeholder="Label (optional)" style="flex:1 1 180px"><button class="btn pri" data-act="snapTake">Take snapshot</button></div>${d.draftDone?'':'<button class="btn" style="margin-top:10px" data-act="snapFirst">My first draft is finished: keep the original wording</button>'}<div class="list">${d.snaps.map((s,i)=>`<button class="snap" data-act="snapView" data-i="${i}"><b>${esc(s.label||'Snapshot')}</b><small>${esc(ago(s.t))} · ${wc(plain(s.html))} words${s.keep?' · kept for good':''}</small></button>`).join('')||'<p class="empty">No snapshots yet.</p>'}</div>`)},
+ snaps(){const d=edDoc;sheet(`<h2>Snapshots</h2><p class="sub">Saved copies of this page. Bring any of them back at any time.</p><div class="row"><input id="snapLbl" placeholder="Label (optional)" style="flex:1 1 180px"><button class="btn pri" data-act="snapTake">Take snapshot</button></div>${d.draftDone?'':'<button class="btn" style="margin-top:10px" data-act="snapFirst">Ready for edit: keep the original wording</button>'}<div class="list">${d.snaps.map((s,i)=>`<button class="snap" data-act="snapView" data-i="${i}"><b>${esc(s.label||'Snapshot')}</b><small>${esc(ago(s.t))} · ${wc(plain(s.html))} words${s.keep?' · kept for good':''}</small></button>`).join('')||'<p class="empty">No snapshots yet.</p>'}</div>`)},
  snapTake(){edDoc.snaps.unshift({t:Date.now(),label:$('#snapLbl').value.trim(),html:edDoc.html});save();toast('Snapshot taken');A.snaps()},
- snapFirst(){edDoc.draftDone=true;edDoc.snaps.unshift({t:Date.now(),label:'First draft (original wording)',html:edDoc.html,keep:true});save();toast('Your original first draft is kept safe.');A.snaps()},
+ snapFirst(){readyDo(edDoc);readyBtn();toast('Ready for edit. Your original first draft is kept safe.');A.snaps()},
  snapView(t){const i=+t.dataset.i,s=edDoc.snaps[i];if(!s)return;sheet(`<h2>${esc(s.label||'Snapshot')}</h2><p class="sub">${esc(ago(s.t))}</p><div class="prev">${esc(plain(s.html))||'<em>Empty</em>'}</div><div class="row" style="margin-top:14px"><button class="btn pri" data-act="snapRestore" data-i="${i}">Bring this version back</button>${s.keep?'':`<button class="btn" data-act="snapDel" data-i="${i}">Delete</button>`}<button class="btn ghost" data-act="snaps">Back</button></div>`)},
  snapRestore(t){const s=edDoc.snaps[+t.dataset.i];if(!s)return;edDoc.snaps.unshift({t:Date.now(),label:'Saved before bringing back an older version',html:edDoc.html});edDoc.html=s.html;edDoc.updated=Date.now();ed.innerHTML=s.html;blankCheck();updWC();save();closeSheet();toast('Older version is back. The newer one is in your snapshots.')},
  snapDel(t){const i=+t.dataset.i;if(edDoc.snaps[i]&&!edDoc.snaps[i].keep)edDoc.snaps.splice(i,1);save();A.snaps()},
@@ -785,7 +1453,7 @@ const A={
 };
 document.addEventListener('click',e=>{const t=e.target.closest('[data-go],[data-open],[data-more],[data-act]');if(!t)return;
  if(t.dataset.go)return go(t.dataset.go);
- if(t.dataset.open){const[k,id]=t.dataset.open.split(':');if(k==='book'){S.ui.book=id;save(1);go('book')}else openDoc(id);return}
+ if(t.dataset.open){const[k,id]=t.dataset.open.split(':');if(k==='book'){S.ui.book=id;save(1);go('book')}else if(k==='coll')collOpen(id);else openDoc(id);return}
  if(t.dataset.more)return moreSheet(...t.dataset.more.split(':'));
  const f=A[t.dataset.act];f&&f(t,e)});
 document.addEventListener('keydown',e=>{const m=e.ctrlKey||e.metaKey,k=e.key.toLowerCase();
@@ -835,12 +1503,12 @@ function linksOf(it){const set=new Set(it.links);Object.values(S.ws.items).forEa
 function grow(t){t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px'}
 const cur1=()=>S.ws.items[S.ui.ws];
 
-R.workshop=()=>{Object.values(S.ws.items).forEach(it=>{if(wsEmpty(it))wsDel(it.id)});
+R.workshop=()=>{Object.values(S.ws.items).forEach(it=>{if(wsEmpty(it))wsDel(it.id)});dwClean();
  const t=wsTabCur();
  $('#wsTabs').innerHTML=WT.map(([id,l,k])=>{const n=k?Object.values(S.ws.items).filter(x=>x.k===k).length:S.inbox.length;return `<button class="${id===t?'on':''}" data-act="wsTab" data-k="${id}" aria-label="${l}">${ic(WTI[id][0])}</button>`}).join('');
  $('#wsQ').value=wsQ;$('#wsQ').placeholder='Search '+(t==='inbox'?'sticky notes':WT.find(x=>x[0]===t)[1].toLowerCase())+'…';
  $('#wsNewB').textContent=t==='inbox'?'+ Sticky note':'+ New '+(t==='world'&&S.ui.wwt?WTY[S.ui.wwt][0]:WK[tabKind(t)].one).toLowerCase();
- wsList()};
+ wsList();dailyRender()};
 
 function wcard(it){const nl=linksOf(it).length;let head=`<span class="kind">${esc(kName(it))}</span>`,body='',foot='';
  if(it.k==='idea'){head+=`<span class="stat${it.status==='Shelved'?' dim':''}">${esc(it.status)}</span>`;body=it.f.premise||it.f.hook;foot=it.f.genre||''}
@@ -929,7 +1597,7 @@ Object.assign(A,{
 });
 
 Object.assign(A,{
- edMore(){const w=whereIs(edDoc.id);sheet(`<h2>More tools</h2><div class="list"><button class="btn" data-act="snaps">${ic('snap')}Snapshots</button>${w.shelf==='scripts'?`<button class="btn" data-act="edMoreP">${ic('screen')}Read in prompter</button>`:''}${w.shelf==='substack'?`<button class="btn" data-act="postInfoEd">${ic('cal')}Post details: status, date</button>`:''}<button class="btn" data-act="view"><b style="font-family:var(--serif)">Aa</b>Page settings</button><button class="btn ghost" data-act="close">Close</button></div>`)},
+ edMore(){const w=whereIs(edDoc.id);sheet(`<h2>More tools</h2><div class="list"><button class="btn" data-act="snaps">${ic('snap')}Snapshots</button><button class="btn" data-act="raMore">${ic('speak')}Read aloud</button>${w.shelf==='scripts'?`<button class="btn" data-act="edMoreP">${ic('screen')}Read in prompter</button>`:''}${w.shelf==='substack'?`<button class="btn" data-act="postInfoEd">${ic('cal')}Post details: status, date</button>`:''}<button class="btn" data-act="view"><b style="font-family:var(--serif)">Aa</b>Page settings</button><button class="btn ghost" data-act="close">Close</button></div>`)},
  edMoreP(){closeSheet();A.edPrompt()}
 });
 /* ---------- Channel side: Studio, Substack, Journey ---------- */
@@ -1055,7 +1723,7 @@ Object.assign(A,{
  shotTog(t){const x=curEp().shots.find(y=>y.id===t.dataset.id);if(x){x.done=!x.done;save(1);R.ep()}},
  shotDel(t){const e=curEp();e.shots=e.shots.filter(x=>x.id!==t.dataset.id);save(1);R.ep()},
  epDel(){const e=curEp();confirmDel(epName(e),()=>{delete S.studio.eps[e.id];save();go('studio')})},
- postNew(){const id=newDoc('Untitled');S.shelves.substack.unshift(id);openDoc(id)},
+ postNew(){setFold('substack','d');const id=newDoc('Untitled');S.shelves.substack.unshift(id);openDoc(id)},
  jOpen(t){const k=t.dataset.wk;sheet(`<h2>${esc(wkLabel(k))}</h2><div style="margin-top:14px">${jFields(k)}</div><div class="row"><button class="btn pri" data-act="jDone">Done</button><button class="btn" data-act="jCopy" data-wk="${k}">Copy</button><button class="btn ghost" data-act="jDel" data-wk="${k}">Delete week</button></div>`,()=>$$('#sheet textarea').forEach(grow))},
  jDone(){closeSheet();R.journey()},
  jCopy(t){const k=t.dataset.wk,w=wk(k);if(!jHas(w))return toast('Nothing to copy yet.');copyTxt(wkLabel(k)+'\n\n'+JF.filter(([f])=>String(w[f]||'').trim()).map(([f,l])=>l+':\n'+w[f].trim()).join('\n\n')+((w.h||[]).length?'\n\nClaude hand-offs:\n'+w.h.map(x=>'- '+x.a+(x.on?' ('+x.on+')':'')).join('\n'):''))},
@@ -1131,8 +1799,8 @@ const RULE="Ground rule: I write every first draft myself. Don't write or rewrit
 const cardText=it=>{const K=WK[it.k];return `${kName(it)}: ${wName(it)}${it.status?' ('+it.status+')':''}\n`+K.f(it).filter(([k])=>String(it.f[k]||'').trim()).map(([k,l])=>`${l}: ${String(it.f[k]).trim()}`).join('\n')+(it.tags.length?`\nTags: ${it.tags.join(', ')}`:'')};
 const epText=e=>[['hook','Hook'],['beats','Beats'],['outro','Outro']].filter(([k])=>String(e.f[k]||'').trim()).map(([k,l])=>l+':\n'+String(e.f[k]).trim()).join('\n\n');
 function clCtx(){const v=cur;
- if(v==='editor'&&edDoc){const w=whereIs(edDoc.id),n=edDoc.title||'Untitled',kd=w.shelf==='books'?'book':w.shelf==='stories'?'short story':'Substack post';
-  return{acts:['interview','holes','research','titles','edit'],on:n,about:`${w.shelf==='books'?'a scene from my book ('+w.label+')':'my '+kd} called "${n}"`,kind:kd,label:'Here is what I have',text:plain(edDoc.html),topic:'',done:!!edDoc.draftDone,hint:'Unlocks when you mark the first draft finished: open Snapshots, then "My first draft is finished".'}}
+ if(v==='editor'&&edDoc){const w=whereIs(edDoc.id),n=edDoc.title||'Untitled',kd=w.shelf==='books'?'book':w.shelf==='stories'?'short story':w.shelf==='poems'?'poem':'Substack post',F=w.shelf==='poems'&&FORMS[edDoc.form];
+  return{acts:w.shelf==='poems'?['interview','sound','research','titles','edit']:['interview','holes','research','titles','edit'],on:n,about:`${w.shelf==='books'?'a scene from my book ('+w.label+')':'my '+kd} called "${n}"${F?' (written as a '+F.n.toLowerCase()+')':''}`,kind:kd,poem:w.shelf==='poems',label:'Here is what I have',text:w.shelf==='poems'?poemTxt(edDoc.html):plain(edDoc.html),topic:'',done:!!edDoc.draftDone,hint:'Unlocks when you tap "Ready for edit" at the top of the page.'}}
  if(v==='wsitem'&&cur1()){const it=cur1(),ln=linksOf(it).map(l=>S.ws.items[l.id]?cardText(S.ws.items[l.id]):`${l.kind}: ${l.name}`);
   const acts=it.k==='prompt'?['prompt','interview','research']:it.k==='idea'?['interview','holes','titles','research']:['interview','holes','research'];
   return{acts,on:wName(it),about:`a ${kName(it).toLowerCase()} for my story: "${wName(it)}"`,kind:'story',label:'Here is my card',text:cardText(it)+(ln.length?'\n\nLinked to it:\n'+ln.join('\n\n'):''),topic:''}}
@@ -1153,7 +1821,8 @@ const CLA={
  holes:['Poke holes in the logic','Find contradictions, plot holes and rules that break. You fix them.'],
  research:['Research this','Facts and real-world details, so it feels true on the page.'],
  titles:['Brainstorm titles and hooks','A long list to react to. You pick and rewrite.'],
- edit:['Edit pass','Notes on a finished first draft. You make the changes.']};
+ edit:['Edit pass','Notes on a finished first draft. You make the changes.'],
+ sound:['Talk through rhythm and sound','Stresses, sounds and line breaks. Claude explains and asks. You decide.']};
 const CHAN='My channel is a talking-to-camera YouTube channel documenting my journey becoming a writer, with Claude as a tool to get better, not to do the work.';
 function clBuild(k,c,x){x=(x||'').trim();const ctx=c.text&&c.text.trim()?`\n\n---\n${c.label}:\n${c.text.trim()}`:'';let p;
  if(k==='interview')p=`I'm working on ${k==='interview'&&c.aboutI?c.aboutI:c.about}. Interview me about it, one question at a time, to help me think it through and find what I really want it to be. Wait for my answer before asking the next question, and dig into anything vague.${c.vid?' '+CHAN:''}\n\n${RULE}${c.aboutI?'':ctx}`;
@@ -1162,6 +1831,8 @@ function clBuild(k,c,x){x=(x||'').trim();const ctx=c.text&&c.text.trim()?`\n\n--
  else if(k==='research')p=`Help me research this for my ${c.kind}: ${x||'[what you want to research]'}\n\nGive me accurate facts, real-world details that would make it feel true, and common mistakes people make about it. Tell me where you're unsure, so I know what to double-check.\n\n${RULE}\n\n(For context, it's for ${c.about}.)`;
  else if(k==='titles')p=c.vid?`Brainstorm 15 YouTube title ideas and 5 different opening hooks (the first lines I say to camera) for ${c.about}. Mix styles: curious, plain, bold. ${CHAN} I'll pick and rewrite them in my own words.${ctx}`
   :`Brainstorm 15 title ideas and 5 one-line hooks (how I'd pitch it in a sentence) for ${c.about}. Mix styles. I'll pick and rework them myself. Don't touch the writing itself.${ctx}`;
+ else if(k==='sound')p=`Let's talk through the rhythm and sound of ${c.about}. Go line by line where it helps: where the stresses fall, where the rhythm stumbles or speeds up, sound patterns (rhyme, near rhyme, alliteration, assonance), and what each line break and stanza break is doing. Explain what you notice and ask me what I was going for. Don't rewrite any lines or suggest replacement words. I'll make every change myself.\n\n${RULE}${ctx}`;
+ else if(k==='edit'&&c.poem)p=`My first draft of ${c.about} is finished. Do an edit pass for a poem. Look at imagery, word choice, clichés, line breaks, rhythm, sound, and whether the ending lands. For each note, quote the short bit it's about and explain why. Suggest a direction, but don't rewrite lines or offer replacement lines. I'll make the changes myself. Start with the 3 biggest things, then the smaller stuff.${ctx}`;
  else if(k==='edit')p=`My first draft of ${c.about} is finished. Do an edit pass. Point out unclear sentences, pacing problems, repetition, weak verbs, dialogue that doesn't ring true, and continuity slips. For each note, quote the short bit it's about and explain why. Suggest a direction, but don't rewrite passages. I'll make the changes myself. Start with the 3 biggest things, then the smaller stuff.${ctx}`;
  if(x&&k!=='prompt'&&k!=='research')p+=`\n\nAlso: ${x}`;return p}
 let clC=null;
@@ -1215,7 +1886,7 @@ Object.assign(A,{
 /* ---------- Phase 5: Find, favorites, recent, backup, restore, export ---------- */
 Object.assign(IC,{
  search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20.5 20.5"/>',
- gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/>',
+ gear:'<path d="M10.3 2.8h3.4l.5 2.6c.6.2 1.2.5 1.7.9l2.5-.9 1.7 2.9-2 1.8c.1.6.1 1.3 0 1.9l2 1.8-1.7 2.9-2.5-.9c-.5.4-1.1.7-1.7.9l-.5 2.6h-3.4l-.5-2.6c-.6-.2-1.2-.5-1.7-.9l-2.5.9-1.7-2.9 2-1.8c-.1-.6-.1-1.3 0-1.9l-2-1.8 1.7-2.9 2.5.9c.5-.4 1.1-.7 1.7-.9z"/><circle cx="12" cy="12" r="3"/>',
  star:'<path d="M12 3.8l2.5 5.2 5.7.8-4.1 4 1 5.7L12 16.8l-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/>'});
 const DAY=864e5;
 function p5Init(){S.fav=S.fav||[];S.recent=S.recent||[];if(!S.born)S.born=Date.now();
@@ -1224,7 +1895,7 @@ function p5Init(){S.fav=S.fav||[];S.recent=S.recent||[];if(!S.born)S.born=Date.n
 /* what a key points at */
 function ref(k){const i=k.indexOf(':'),t=k.slice(0,i),id=k.slice(i+1);
  if(t==='doc'){const d=S.docs[id];if(!d)return null;const w=whereIs(id);
-  return{k,t,title:d.title||'Untitled',sub:w.shelf==='substack'?'Substack post':w.shelf==='books'?'Scene · '+w.label:w.shelf==='stories'?'Short story':'Page',body:()=>plain(d.html)}}
+  return{k,t,title:d.title||'Untitled',sub:w.shelf==='substack'?'Substack post':w.shelf==='books'?'Scene · '+w.label:w.shelf==='stories'?'Short story':w.shelf==='poems'?'Poem':'Page',body:()=>plain(d.html)}}
  if(t==='book'){const b=S.books.find(x=>x.id===id);if(!b)return null;return{k,t,title:b.title,sub:'Book',body:()=>b.parts.map(p=>p.title+' '+p.chapters.map(c=>c.title).join(' ')).join(' ')}}
  if(t==='ws'){const it=S.ws.items[id];if(!it)return null;return{k,t,title:wName(it),sub:'Workshop · '+kName(it),body:()=>Object.values(it.f).join(' \n')+' '+it.tags.join(' ')}}
  if(t==='ep'){const e=S.studio.eps[id];if(!e)return null;return{k,t,title:epName(e),sub:'Episode · '+STG[e.stage],body:()=>Object.values(e.f).join(' \n')+' '+e.shots.map(s=>s.text).join(' ')}}
@@ -1318,7 +1989,7 @@ function htmlParas(html,hs){const root=document.createElement('div');root.innerH
 const htmlTxt=h=>htmlParas(h,'H').map(p=>(p.s==='List'?'- ':'')+p.runs.map(r=>r.br?'\n':r.t==='•\t'?'':r.t).join('').trim()).join('\n\n');
 const textParas=(t,s)=>String(t||'').split(/\n/).map(x=>P(x,s||''));
 function docxBlob(paras){const W='http://schemas.openxmlformats.org/wordprocessingml/2006/main',R='http://schemas.openxmlformats.org/package/2006/relationships',H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
- const run=r=>r.br?'<w:r><w:br/></w:r>':`<w:r>${r.b||r.i?`<w:rPr>${r.b?'<w:b/>':''}${r.i?'<w:i/>':''}</w:rPr>`:''}<w:t xml:space="preserve">${xe(r.t)}</w:t></w:r>`;
+ const run=r=>r.br?'<w:r><w:br/></w:r>':`<w:r>${r.b||r.i?`<w:rPr>${r.b?'<w:b/>':''}${r.i?'<w:i/>':''}</w:rPr>`:''}${String(r.t).split('\t').map(x=>`<w:t xml:space="preserve">${xe(x)}</w:t>`).join('<w:tab/>')}</w:r>`;
  const body=paras.map(p=>{const pp=(p.s?`<w:pStyle w:val="${p.s}"/>`:'')+(p.pb?'<w:pageBreakBefore/>':'')+(p.jc?`<w:jc w:val="${p.jc}"/>`:'');return `<w:p>${pp?`<w:pPr>${pp}</w:pPr>`:''}${p.runs.map(run).join('')}</w:p>`}).join('');
  const st=(id,name,rpr,ppr)=>`<w:style w:type="paragraph" w:styleId="${id}"><w:name w:val="${name}"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/><w:pPr>${ppr||''}</w:pPr><w:rPr>${rpr}</w:rPr></w:style>`;
  const styles=`${H}<w:styles xmlns:w="${W}"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/><w:sz w:val="24"/><w:szCs w:val="24"/><w:lang w:val="en-US"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="160" w:line="360" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>
@@ -1327,6 +1998,7 @@ ${st('Title','Title','<w:sz w:val="48"/><w:szCs w:val="48"/>','<w:spacing w:afte
 ${st('Heading1','heading 1','<w:b/><w:sz w:val="36"/><w:szCs w:val="36"/>','<w:keepNext/><w:spacing w:before="360" w:after="200"/><w:outlineLvl w:val="0"/>')}
 ${st('Heading2','heading 2','<w:b/><w:sz w:val="30"/><w:szCs w:val="30"/>','<w:keepNext/><w:spacing w:before="320" w:after="160"/><w:outlineLvl w:val="1"/>')}
 ${st('Heading3','heading 3','<w:b/><w:sz w:val="26"/><w:szCs w:val="26"/>','<w:keepNext/><w:spacing w:before="240" w:after="120"/><w:outlineLvl w:val="2"/>')}
+${st('Poem','Poem','','<w:spacing w:after="0" w:line="300" w:lineRule="auto"/>')}
 ${st('List','List Paragraph','','<w:spacing w:after="80"/><w:ind w:left="720" w:hanging="360"/>')}
 ${st('Quote','Quote','<w:i/>','<w:ind w:left="720" w:right="720"/>')}</w:styles>`;
  return zip([
@@ -1343,14 +2015,19 @@ function exBook(b,word){const out=word?[P(b.title,'Title')]:[b.title.toUpperCase
   p.chapters.forEach(c=>{if(word)out.push(P(c.title,'Heading2'));else out.push('',c.title,'');let first=true;
    c.scenes.map(id=>S.docs[id]).filter(d=>d&&plain(d.html).trim()).forEach(d=>{if(!first){if(word)out.push(P(BREAK,'',{jc:'center'}));else out.push('','          '+BREAK,'')}first=false;
     if(word)out.push(...htmlParas(d.html,'Heading3'));else out.push(htmlTxt(d.html))})})});return out}
-function exDoc(d,word){return word?[P(d.title||'Untitled','Title'),...htmlParas(d.html,'Heading2')]:[d.title||'Untitled','',htmlTxt(d.html)]}
+const poemTxt=h=>htmlParas(h,'H').map(p=>p.runs.map(r=>r.br?'\n':r.t==='•\t'?'':r.t).join('').replace(/\s+$/,'')).join('\n').replace(/^\n+|\n+$/g,'');
+const poemParas=h=>htmlParas(h,'Heading2').map(p=>p.s?p:{...p,s:'Poem'});
+function exDoc(d,word){if(whereIs(d.id).shelf==='poems')return word?[P(d.title||'Untitled','Title'),...poemParas(d.html)]:[d.title||'Untitled','',poemTxt(d.html)];
+ return word?[P(d.title||'Untitled','Title'),...htmlParas(d.html,'Heading2')]:[d.title||'Untitled','',htmlTxt(d.html)]}
+function exColl(c,word){const ps=c.poems.map(id=>S.docs[id]).filter(Boolean),out=word?[P(c.title,'Title')]:[c.title.toUpperCase(),''];
+ ps.forEach((d,i)=>{if(word)out.push(P(d.title||'Untitled','Heading1',{pb:i>0}),...poemParas(d.html));else out.push('','',d.title||'Untitled','',poemTxt(d.html))});return out}
 function exEp(e,word){const out=word?[P(epName(e),'Title')]:[epName(e),''];[['hook','Hook'],['beats','Beats'],['outro','Outro']].forEach(([k,l])=>{const v=String(e.f[k]||'').trim();if(!v)return;
  if(word)out.push(P(l,'Heading1'),...textParas(v));else out.push(l.toUpperCase(),v,'')});return out}
 function exAll(){const L=[],hr=t=>L.push('','','==================== '+t.toUpperCase()+' ====================','');
  L.push('WRITING HUB: EVERYTHING','Exported '+new Date().toLocaleString([],{dateStyle:'long',timeStyle:'short'}));
  S.books.forEach(b=>{hr('Book: '+b.title);L.push(...exBook(b,false))});
  const sh=(k,t)=>{const ids=(S.shelves[k]||[]).filter(id=>S.docs[id]);if(!ids.length)return;hr(t);ids.forEach(id=>L.push(...exDoc(S.docs[id],false),'','---',''))};
- sh('stories','Short stories');sh('substack','Substack posts');
+ sh('stories','Short stories');sh('poems','Poetry');sh('substack','Substack posts');
  const eps=Object.values(S.studio.eps).filter(e=>epScript(e).trim());if(eps.length){hr('Episode scripts');eps.forEach(e=>L.push(...exEp(e,false),'---',''))}
  const its=Object.values(S.ws.items).filter(it=>!wsEmpty(it));if(its.length){hr('Workshop');its.forEach(it=>L.push(cardText(it),''))}
  if(S.inbox.length){hr('Sticky notes');S.inbox.forEach(n=>L.push('- '+n.text))}
@@ -1360,14 +2037,14 @@ function doExport(k,f){const i=k.indexOf(':'),t=k.slice(0,i),id=k.slice(i+1),wor
  if(t==='all')return dl('Writing Hub - everything '+ymd(new Date())+'.txt',new Blob([exAll()],{type:'text/plain;charset=utf-8'}));
  if(t==='book'){const b=S.books.find(x=>x.id===id);if(!b)return;name=b.title;out=exBook(b,word)}
  else if(t==='doc'){const d=S.docs[id];if(!d)return;name=d.title;out=exDoc(d,word)}
- else if(t==='ep'){const e=S.studio.eps[id];if(!e)return;name=epName(e);out=exEp(e,word)}else return;
+ else if(t==='ep'){const e=S.studio.eps[id];if(!e)return;name=epName(e);out=exEp(e,word)}else if(t==='coll'){const c=coll(id);if(!c)return;name=c.title;out=exColl(c,word)}else return;
  if(word)dl(fname(name)+'.docx',docxBlob(out));else dl(fname(name)+'.txt',new Blob([out.join('\n').replace(/\n{4,}/g,'\n\n\n')],{type:'text/plain;charset=utf-8'}))}
 function exportSheet(){const row=(k,title,sub)=>`<div class="exr"><span>${esc(title||'Untitled')}${sub?`<small>${esc(sub)}</small>`:''}</span><button class="btn" data-act="ex" data-k="${esc(k)}" data-f="docx">Word</button><button class="btn" data-act="ex" data-k="${esc(k)}" data-f="txt">Text</button></div>`;
  const grp=(t,rows)=>rows.length?`<details class="exg"><summary>${t} (${rows.length})</summary><div class="exl">${rows.join('')}</div></details>`:'';
  const docs=k=>(S.shelves[k]||[]).filter(id=>S.docs[id]).map(id=>row('doc:'+id,S.docs[id].title,'Edited '+ago(S.docs[id].updated)));
  sheet(`<h2>Export</h2><p class="sub">Word files open in Word or Google Docs. Text files open anywhere. They save to your Downloads.</p>
   <div class="exr"><span>All my writing<small>Books, stories, posts, scripts, Workshop, Journey. One text file.</small></span><button class="btn pri" data-act="ex" data-k="all:" data-f="txt">Text</button></div>
-  ${grp('Books',S.books.map(b=>row('book:'+b.id,b.title,'Whole book, parts and chapters in order')))}${grp('Short stories',docs('stories'))}${grp('Substack posts',docs('substack'))}
+  ${grp('Books',S.books.map(b=>row('book:'+b.id,b.title,'Whole book, parts and chapters in order')))}${grp('Short stories',docs('stories'))}${grp('Poetry',docs('poems'))}${grp('Poetry collections',(S.colls||[]).map(c=>row('coll:'+c.id,c.title,'Poems in order')))}${grp('Substack posts',docs('substack'))}
   ${grp('Episode scripts',Object.values(S.studio.eps).filter(e=>epScript(e).trim()).map(e=>row('ep:'+e.id,epName(e),STG[e.stage])))}
   <div class="row" style="margin-top:18px"><button class="btn ghost" data-act="settings">Back to Settings</button></div>`)}
 
@@ -1382,7 +2059,7 @@ function settingsSheet(){const canShare=(()=>{try{return !!(navigator.canShare&&
  ${!standalone()&&(instEv||/Android/i.test(navigator.userAgent))?`<div class="setg"><h3>Install</h3><p>Put the hub on your home screen as its own app: full screen, its own icon, works offline.</p><div class="row"><button class="btn pri" data-act="install">Install the hub</button></div></div>`:''}
  <div class="setg"><h3>Look</h3><button class="tog" data-act="setNight" aria-pressed="${!!S.prefs.night}">Lamplight (night mode, writing side)<span></span></button><p style="margin-top:6px">Text size and line width are in the editor, under Aa.</p></div>
  <div class="setg"><h3>Find</h3><p>Search everything from the magnifier at the top of each main screen. Ctrl+Shift+F with the keyboard.</p></div>
- <div class="row" style="margin-top:18px"><button class="btn pri" data-act="close">Done</button></div><p class="fhint" style="margin-top:14px">Version 1.3 · Nov 28</p>`)}
+ <div class="row" style="margin-top:18px"><button class="btn pri" data-act="close">Done</button></div><p class="fhint" style="margin-top:14px">Version 1.4 · Nov 29</p>`)}
 
 Object.assign(A,{
  find(){findOpen()},
@@ -1413,18 +2090,235 @@ function ptRow(it){if(pt&&pt.id===it.id)return `<div class="ptrow on" id="ptRow"
  return `<div class="ptrow" id="ptRow"><span>${ic('timer')}Timer</span>${[5,10,15].map(m=>`<button class="chip" data-act="ptGo" data-m="${m}">${m} min</button>`).join('')}<input id="ptMin" type="number" inputmode="numeric" min="1" max="180" value="20" aria-label="Minutes"><span style="margin-left:-2px">min</span><button class="chip" data-act="ptGo">Go</button></div>`}
 function ptSync(){const r=$('#ptRow'),it=cur==='wsitem'&&cur1();if(r&&it)r.outerHTML=ptRow(it);let p=$('#ptPill');
  if(!p){document.body.insertAdjacentHTML('beforeend','<button id="ptPill" data-act="ptPill" hidden aria-label="Back to the prompt"></button>');p=$('#ptPill')}
- p.hidden=!pt||(cur==='wsitem'&&S.ui.ws===pt.id);if(pt)p.innerHTML=ic('timer')+mmss(pt.end-Date.now())}
+ p.hidden=!pt||(cur==='wsitem'&&S.ui.ws===pt.id)||(cur==='workshop'&&DW&&DW.id===pt.id);if(pt)p.innerHTML=ic('timer')+mmss(pt.end-Date.now())}
 function ptTick(){clearTimeout(ptT);if(!pt)return ptSync();const l=pt.end-Date.now();
- if(l<=0){pt=null;chime();toast("Time's up. Finish your sentence.");return ptSync()}
+ if(l<=0){pt=null;chime();toast("Time's up. Finish your sentence.");dwTimerUI();return ptSync()}
+ const dt=$('#dtLeft');if(dt&&DW&&DW.id===pt.id)dt.textContent=mmss(l);
  const b=$('#ptLeft');if(b&&cur==='wsitem'&&S.ui.ws===pt.id)b.textContent=mmss(l);else ptSync();
  const p=$('#ptPill');if(p&&!p.hidden)p.innerHTML=ic('timer')+mmss(l);ptT=setTimeout(ptTick,500)}
 Object.assign(A,{
  ptGo(t){const it=cur1();if(!it)return;const m=+(t.dataset.m||($('#ptMin')||{}).value)||0;if(m<1||m>180)return toast('Pick 1 to 180 minutes.');
   audio();pt={id:it.id,end:Date.now()+m*6e4};ptSync();ptTick();const w=$('#v-wsitem [data-wf=wrote]');if(w){w.focus();w.setSelectionRange(w.value.length,w.value.length)}},
  ptStop(){pt=null;ptTick()},
- ptPill(){if(pt)wsOpen(pt.id)}
+ ptPill(){if(!pt)return;if(DW&&DW.id===pt.id)return go('workshop');wsOpen(pt.id)}
 });
 addEventListener('hashchange',()=>setTimeout(ptSync,0));
+/* ================= v1.4 ================= */
+Object.assign(IC,{
+ speak:'<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>',
+ play:'<path d="M8 5.5v13l10-6.5z"/>',pause:'<path d="M8.5 5.5v13M15.5 5.5v13"/>',
+ prev:'<path d="M17 6l-7 6 7 6M7 6v12"/>',next:'<path d="M7 6l7 6-7 6M17 6v12"/>',
+ ring:'<circle cx="12" cy="12" r="7.5"/>'});
+
+/* ---- Ready for edit + Drafts / Finished folders ---- */
+const isFin=d=>!!d&&(d.fin!=null?!!d.fin:!!d.draftDone);
+function readyDo(d){if(!d.draftDone){d.draftDone=true;d.snaps.unshift({t:Date.now(),label:'First draft (original wording)',html:d.html,keep:true})}d.fin=true;d.finAt=Date.now();save()}
+function readyBtn(){const b=$('#edReady');if(!b||!edDoc)return;const on=!!edDoc.draftDone;b.classList.toggle('done',on);
+ b.innerHTML=ic(on?'check':'ring')+'<span>Ready for edit</span>';b.setAttribute('aria-label',on?'Ready for edit. Tap for options':'Mark this first draft ready for edit')}
+const FOLD={d:'Drafts',f:'Finished',c:'Collections'};
+const foldOf=k=>(S.ui.fold||{})[k]||'d';
+function foldChips(k,act,keys){return `<div class="chips fold">${keys.map(f=>`<button class="chip ${foldOf(k)===f?'on':''}" data-act="${act}" data-k="${f}">${FOLD[f]}</button>`).join('')}</div>`}
+function setFold(k,f){S.ui.fold={...(S.ui.fold||{}),[k]:f};save(1)}
+function mergeOrder(full,vis){const set=new Set(vis);let i=0;return full.map(id=>set.has(id)?vis[i++]:id)}
+const FOLDEMPTY={
+ d:{books:'No books in progress. Tap New book to start one.',stories:'No short stories in progress. Tap New to start one.',poems:'No poems in progress. Tap New poem to start one.',substack:'No posts in progress. Tap New post to start one.'},
+ f:{books:'No finished books yet. When a whole book is done, tap its ⋯ and choose “The whole book is finished”.',def:'Nothing finished yet. When a first draft is done, tap “Ready for edit” at the top of the page and it moves here.'}};
+
+R.write=()=>{let k=S.ui.shelf;if(!SH.some(x=>x[0]===k))k=S.ui.shelf='books';const f=foldOf(k);
+ $('#tabs').innerHTML=SH.map(([id,l])=>`<button class="${id===k?'on':''}" data-act="shelf" data-k="${id}">${l}</button>`).join('');
+ $('#wfold').innerHTML=foldChips(k,'wFold',k==='poems'?['d','f','c']:['d','f']);
+ let h='',nb=true;
+ if(k==='poems'&&f==='c'){S.colls=S.colls||[];h=S.colls.map(c=>{const n=c.poems.filter(id=>S.docs[id]).length;return item(c.id,c.title,n+' poem'+(n===1?'':'s'),'coll')}).join('');
+  $('#wlist').innerHTML=h||'<p class="empty">No collections yet. Gather poems into a small collection, put them in order, and export it as a Word file.</p>';
+  $('#newBtn').textContent='New collection';$('#newBtn').hidden=false;
+  sortable($('#wlist'),ids=>{S.colls=ids.map(i=>S.colls.find(c=>c.id===i));save()});return}
+ if(k==='books'){const xs=S.books.filter(b=>!!b.fin===(f==='f'));
+  h=xs.map(b=>{const n=b.parts.reduce((a,p)=>a+p.chapters.length,0);return item(b.id,b.title,`${b.parts.length} part${b.parts.length===1?'':'s'} · ${n} chapter${n===1?'':'s'}`,'book')}).join('');
+  sortable($('#wlist'),ids=>{S.books=mergeOrder(S.books.map(b=>b.id),ids).map(i=>S.books.find(b=>b.id===i));save()})}
+ else{S.shelves[k]=(S.shelves[k]||[]).filter(id=>S.docs[id]);const xs=S.shelves[k].filter(id=>isFin(S.docs[id])===(f==='f'));
+  h=xs.map(id=>item(id,S.docs[id].title,(f==='f'?'Ready for edit · ':'')+'Edited '+ago(S.docs[id].updated),'doc')).join('');
+  sortable($('#wlist'),ids=>{S.shelves[k]=mergeOrder(S.shelves[k],ids);save()})}
+ $('#wlist').innerHTML=h||`<p class="empty">${f==='f'?(k==='books'?FOLDEMPTY.f.books:FOLDEMPTY.f.def):FOLDEMPTY.d[k]}</p>`;
+ $('#newBtn').hidden=f==='f';
+ $('#newBtn').textContent=k==='books'?'New book':'New '+{stories:'short story',poems:'poem',substack:'post',scripts:'script'}[k]};
+
+R.posts=()=>{S.shelves.substack=S.shelves.substack.filter(id=>S.docs[id]);const f=foldOf('substack');
+ $('#pfold').innerHTML=foldChips('substack','pFold',['d','f']);
+ const xs=S.shelves.substack.filter(id=>isFin(S.docs[id])===(f==='f'));
+ $('#plist').innerHTML=xs.map(postItem).join('')||`<p class="empty">${f==='f'?FOLDEMPTY.f.def:FOLDEMPTY.d.substack}</p>`;
+ $('#postNewB').hidden=f==='f';
+ sortable($('#plist'),ids=>{S.shelves.substack=mergeOrder(S.shelves.substack,ids);save()})};
+
+/* ---- Poetry collections ---- */
+const coll=id=>(S.colls||[]).find(c=>c.id===id);
+function collOpen(id){const c=coll(id);if(!c)return;c.poems=c.poems.filter(p=>S.docs[p]);
+ sheet(`<h2>${esc(c.title)}</h2><p class="sub">Drag the dots to put the poems in order.</p><div class="list" id="colList">${c.poems.map(p=>`<div class="colrow srt" data-id="${esc(p)}"><span class="grip" aria-label="Drag to reorder">${ic('grip')}</span><b>${esc(S.docs[p].title||'Untitled')}</b><button class="more" data-act="colRm" data-id="${esc(p)}" aria-label="Take out of the collection">${ic('x')}</button></div>`).join('')||'<p class="empty">No poems in it yet.</p>'}</div>
+ <div class="row" style="margin-top:14px"><button class="btn" data-act="colAdd" data-c="${esc(c.id)}">+ Add poems</button><button class="btn" data-act="ex" data-k="coll:${esc(c.id)}" data-f="docx">Export as Word</button><button class="btn" data-act="ex" data-k="coll:${esc(c.id)}" data-f="txt">Text</button></div>
+ <div class="row" style="margin-top:10px"><button class="btn pri" data-act="close">Done</button></div>`,()=>{S.ui.coll=c.id;sortable($('#colList'),ids=>{c.poems=ids;save(1)})})}
+
+/* ---- Poetry page: forms, syllables, centered, cut lines ---- */
+const FORMS={
+ free:{n:'Free verse',d:'No rules. Your lines, your breaks, your rhythm.'},
+ haiku:{n:'Haiku',d:'3 lines of 5, 7 and 5 syllables. One small moment, seen clearly.',syl:[5,7,5]},
+ tanka:{n:'Tanka',d:'5 lines of 5, 7, 5, 7 and 7 syllables. Like a haiku that turns inward at the end.',syl:[5,7,5,7,7]},
+ cinquain:{n:'Cinquain',d:'5 lines of 2, 4, 6, 8 and 2 syllables. It grows, then snaps shut.',syl:[2,4,6,8,2]},
+ limerick:{n:'Limerick',d:'5 lines that rhyme a a b b a. Lines 1, 2 and 5 run about 8 to 9 syllables, lines 3 and 4 about 5 to 6. Bouncy, and usually funny.',syl:[[8,9],[8,9],[5,6],[5,6],[8,9]],rh:'aabba'},
+ sonnet:{n:'Sonnet',d:'14 lines of about 10 syllables (da-DUM five times). Rhymes abab cdcd efef gg. The last two lines turn or sum it up.',syl:Array(14).fill(10),rh:'ababcdcdefefgg'},
+ villanelle:{n:'Villanelle',d:'19 lines: five 3-line stanzas, then one of 4. Only two rhyme sounds (a and b). Line 1 (A1) and line 3 (A2) keep coming back, and they end the poem as a pair.',rh:['A1','b','A2','a','b','A1','a','b','A2','a','b','A1','a','b','A2','a','b','A1','A2']}};
+const FORDER=['free','haiku','tanka','cinquain','limerick','sonnet','villanelle'];
+function sylWord(w){w=w.toLowerCase().replace(/[^a-z]/g,'');if(!w)return 0;if(w.length<=3)return 1;
+ w=w.replace(/(?:([^laeiouy])es|([^td])ed|([^laeiouy])e)$/,'$1$2$3').replace(/^y/,'');const m=w.match(/[aeiouy]{1,2}/g);return Math.max(1,m?m.length:1)}
+const sylLine=t=>String(t).split(/[\s—–\-\/]+/).reduce((a,w)=>a+sylWord(w),0);
+function poemLines(){const segs=[];let c=null;const end=()=>{if(c&&c.text.trim())segs.push(c);c=null};
+ (function walk(n){for(const x of n.childNodes){
+  if(x.nodeType===3){if(!x.data)continue;if(!c)c={a:x,b:x,text:''};c.b=x;c.text+=x.data}
+  else if(x.nodeType===1){if(x.tagName==='BR'){end();continue}const bl=/^(P|DIV|H[1-6]|LI|UL|OL|BLOCKQUOTE)$/.test(x.tagName);if(bl)end();walk(x);if(bl)end()}}})(ed);end();return segs}
+const isPoem=()=>!!edDoc&&whereIs(edDoc.id).shelf==='poems';
+let gutT=0;function gutSoon(){clearTimeout(gutT);gutT=setTimeout(gutDraw,140)}
+function gutDraw(){const g=$('#gut');if(!g)return;const r=document.documentElement.style;
+ if(cur!=='editor'||!isPoem()){g.innerHTML='';r.setProperty('--gutw','0px');return}
+ const F=FORMS[edDoc.form]||FORMS.free,sy=!!edDoc.syl;if(!sy&&!F.rh){g.innerHTML='';r.setProperty('--gutw','0px');return}
+ r.setProperty('--gutw',(F.rh&&sy?78:F.rh?40:56)+'px');
+ const pg=$('.page'),pr=pg.getBoundingClientRect(),er=ed.getBoundingClientRect(),x=er.right-pr.left+pg.scrollLeft,n=(F.rh||F.syl||[]).length;
+ g.innerHTML=poemLines().map((s,i)=>{const rg=document.createRange();rg.setStart(s.a,0);rg.setEnd(s.b,s.b.length);const rc=rg.getClientRects()[0];if(!rc)return '';
+  const parts=[];let ok=null;if(F.rh&&i<F.rh.length)parts.push(F.rh[i]);
+  if(sy){const k=sylLine(s.text),t=F.syl&&F.syl[i];if(t!=null){const[lo,hi]=Array.isArray(t)?t:[t,t];ok=k>=lo&&k<=hi;parts.push(k+'/'+(lo===hi?lo:lo+'–'+hi))}else parts.push(String(k))}
+  return `<span class="gl${ok===true?' ok':ok===false?' off':''}${n&&i>=n?' ex':''}" style="top:${Math.round(rc.top-pr.top+pg.scrollTop)}px;height:${Math.round(rc.height)}px;left:${Math.round(x)}px">${esc(parts.join(' · ')||'+')}</span>`}).join('')}
+addEventListener('resize',gutSoon);
+function poemSetup(){const p=isPoem(),s=$('#pStrip');document.body.classList.toggle('poem',p);document.body.classList.toggle('pcenter',p&&!!edDoc.center);
+ ed.setAttribute('autocapitalize',p?'none':'sentences');ed.setAttribute('autocorrect',p?'off':'on');ed.spellcheck=!p;
+ if(!p){s.hidden=true;s.innerHTML='';gutDraw();return}
+ const F=FORMS[edDoc.form]||FORMS.free,nc=(edDoc.cuts||[]).length;s.hidden=false;
+ s.innerHTML=`<button class="chip on" data-act="pForm">Form: ${esc(F.n)}</button><span class="pdesc">${esc(F.d)}</span><button class="chip ${edDoc.syl?'on':''}" data-act="pSyl" aria-pressed="${!!edDoc.syl}">Syllables</button><button class="chip ${edDoc.center?'on':''}" data-act="pCenter" aria-pressed="${!!edDoc.center}">Centered</button><button class="chip" data-act="pJar">Cut lines${nc?' · '+nc:''}</button>`;
+ gutSoon()}
+let jarSel=null;
+$('#v-editor').addEventListener('pointerdown',e=>{if(!e.target.closest('[data-act=pJar]'))return;const s=getSelection();
+ jarSel=s.rangeCount&&!s.isCollapsed&&ed.contains(s.getRangeAt(0).commonAncestorContainer)?{r:s.getRangeAt(0).cloneRange(),t:s.toString()}:null},true);
+ed.addEventListener('keydown',e=>{if(e.key==='Tab'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&isPoem()){e.preventDefault();document.execCommand('insertText',false,'\t')}});
+ed.addEventListener('input',()=>{if(isPoem())gutSoon();if(RA.on)raStop()});
+function jarSheet(){const d=edDoc;d.cuts=d.cuts||[];const sel=jarSel&&jarSel.t.trim()?jarSel:null;
+ sheet(`<h2>Cut lines</h2><p class="sub" style="margin-bottom:12px">Lines you cut from this poem. They might belong somewhere later.</p>
+ ${sel?`<div class="prev">${esc(sel.t)}</div><div class="row" style="margin:10px 0 6px"><button class="btn pri" data-act="jarMove">Cut these words into the jar</button></div>`:''}
+ <label class="fld" style="margin-top:10px">Add a line<textarea id="jarIn" rows="2" placeholder="A line that didn't fit…"></textarea></label><div class="row" style="margin-top:-6px"><button class="btn" data-act="jarAdd">Add to the jar</button></div>
+ <div class="list">${d.cuts.map((c,i)=>`<div class="jar"><p>${esc(c.text)}</p><div class="row"><small>${esc(ago(c.t))}</small><span style="flex:1"></span><button class="btn ghost" data-act="jarCopy" data-i="${i}">Copy</button><button class="more" data-act="jarDel" data-i="${i}" aria-label="Throw away">${ic('x')}</button></div></div>`).join('')||'<p class="empty">The jar is empty.</p>'}</div>
+ ${sel?'':'<p class="fhint" style="margin-top:12px">Tip: select words in your poem first, then tap Cut lines to move them here.</p>'}
+ <div class="row" style="margin-top:16px"><button class="btn pri" data-act="close">Done</button></div>`)}
+function formSheet(){const cf=edDoc.form||'free';
+ sheet(`<h2>Pick a form</h2><p class="sub" style="margin:0">Just the shape, as a guide. Every word is yours. You can change it any time.</p><div class="clist">${FORDER.map(k=>`<button class="clact" data-act="pFormSet" data-k="${k}"${k===cf?' style="border-color:var(--acc)"':''}><b>${esc(FORMS[k].n)}${k===cf?' ✓':''}</b><small>${esc(FORMS[k].d)}</small></button>`).join('')}</div><div class="row" style="margin-top:14px"><button class="btn ghost" data-act="close">Close</button></div>`)}
+
+/* ---- Read aloud: the device's own voice, offline ---- */
+const RA={on:false,play:false,i:0,segs:[],u:null,gen:0};
+const hasTTS=()=>'speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
+function raSegs(){const blocks=[];let c=null,g=0;const end=()=>{if(c&&c.text.trim())blocks.push(c);c=null};
+ (function walk(n){for(const x of n.childNodes){
+  if(x.nodeType===3){if(!c)c={nodes:[],text:''};c.nodes.push({n:x,s:c.text.length,g});c.text+=x.data;g+=x.data.length}
+  else if(x.nodeType===1){if(x.tagName==='BR'){end();continue}const bl=/^(P|DIV|H[1-6]|LI|UL|OL|BLOCKQUOTE)$/.test(x.tagName);if(bl)end();walk(x);if(bl)end()}}})(ed);end();
+ const sg=typeof Intl!=='undefined'&&Intl.Segmenter?new Intl.Segmenter('en',{granularity:'sentence'}):null,out=[];
+ const at=(b,i)=>{let k=b.nodes[0];for(const m of b.nodes){if(m.s<=i)k=m;else break}return{n:k.n,o:Math.min(k.n.length,i-k.s),g:k.g+(i-k.s)}};
+ blocks.forEach(b=>{const parts=sg?[...sg.segment(b.text)].map(x=>({t:x.segment,i:x.index})):[...b.text.matchAll(/[^.!?…]+(?:[.!?…]+["'”’)\]]*|$)\s*/g)].map(m=>({t:m[0],i:m.index}));
+  parts.forEach(p=>{const lead=p.t.length-p.t.trimStart().length,txt=p.t.trim();if(!txt||!/[\p{L}\p{N}]/u.test(txt))return;const s=p.i+lead,e=s+txt.length;out.push({text:txt,a:at(b,s),b:at(b,e)})})});
+ return out}
+function raRange(sg){const r=document.createRange();try{r.setStart(sg.a.n,sg.a.o);r.setEnd(sg.b.n,sg.b.o)}catch(e){return null}return r}
+function raHL(sg){const r=sg&&raRange(sg);try{if(window.CSS&&CSS.highlights){if(r)CSS.highlights.set('ra',new Highlight(r));else CSS.highlights.delete('ra')}}catch(e){}
+ if(!r)return;const rc=r.getClientRects()[0];if(!rc)return;const pg=$('.page'),pr=pg.getBoundingClientRect();
+ if(rc.top<pr.top+pr.height*.18||rc.bottom>pr.top+pr.height*.62)pg.scrollTo({top:pg.scrollTop+rc.top-(pr.top+pr.height*.32),behavior:'smooth'})}
+function raVoice(){if(!hasTTS())return null;const vs=speechSynthesis.getVoices();
+ return vs.find(v=>v.voiceURI===S.prefs.raVoice)||vs.find(v=>/^en[-_]US/i.test(v.lang)&&v.localService)||vs.find(v=>/^en[-_]US/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null}
+function raUtter(text){const u=new SpeechSynthesisUtterance(text);u.rate=S.prefs.raRate||1;const v=raVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang='en-US';return u}
+function raSpeak(){if(!RA.on)return;const sg=RA.segs[RA.i];if(!sg){raStop();toast('That\'s the end of the page.');return}
+ raHL(sg);const u=raUtter(sg.text),my=++RA.gen;
+ u.onend=()=>{if(my!==RA.gen||!RA.play)return;RA.i++;raSpeak()};
+ u.onerror=e=>{if(my!==RA.gen||/interrupt|cancel/.test(e.error||''))return;RA.fails=(RA.fails||0)+1;if(RA.fails>2){raStop();return raHelp()}RA.i++;raSpeak()};
+ RA.u=u;try{speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){raStop();return raHelp()}raBar()}
+function raBar(){let b=$('#raBar');if(!b){document.body.insertAdjacentHTML('beforeend','<div id="raBar" role="toolbar" aria-label="Read aloud" hidden></div>');b=$('#raBar')}
+ b.hidden=!RA.on;document.body.classList.toggle('raon',RA.on);if(!RA.on)return;
+ b.innerHTML=`<button data-act="raPrev" aria-label="Back a sentence">${ic('prev')}</button><button class="pri" data-act="raPP" aria-label="${RA.play?'Pause':'Play'}">${ic(RA.play?'pause':'play')}</button><button data-act="raNext" aria-label="Next sentence">${ic('next')}</button><span class="rsp"><button data-act="raRate" data-d="-1" aria-label="Slower">−</button><b>${(S.prefs.raRate||1).toFixed(1)}×</b><button data-act="raRate" data-d="1" aria-label="Faster">+</button></span><button data-act="raTop" aria-label="From the top"><span class="lg">From the top</span><span class="sm">Top</span></button><button data-act="raVoices">Voice</button><button data-act="raStop" aria-label="Stop reading">${ic('x')}</button>`}
+function raStop(){if(!RA.on&&!RA.play)return;RA.on=false;RA.play=false;RA.gen++;try{hasTTS()&&speechSynthesis.cancel()}catch(e){}try{window.CSS&&CSS.highlights&&CSS.highlights.delete('ra')}catch(e){}raBar()}
+function raHelp(){sheet(`<h2>No reading voice yet</h2><p class="sub">The hub reads with the voice built into this device. Here's how to turn it on:</p><ol class="how" style="font-size:15px"><li>Open Android <b>Settings</b> › <b>Accessibility</b> › <b>Text-to-speech output</b>.</li><li>Under Preferred engine, pick <b>Speech Services by Google</b>.</li><li>Tap the <b>gear</b> next to it › <b>Install voice data</b> › <b>English (United States)</b>, and download a voice.</li><li>Come back and tap Read aloud again.</li></ol><div class="row" style="margin-top:16px"><button class="btn pri" data-act="close">Got it</button></div>`)}
+function raStartAt(i){RA.segs=raSegs();if(!RA.segs.length)return toast('Nothing to read yet.');RA.on=true;RA.play=true;RA.fails=0;RA.i=clamp(0,RA.segs.length-1,i);raSpeak()}
+function raBegin(){if(!hasTTS())return raHelp();closeSheet();const segs=raSegs();if(!segs.length)return toast('Nothing to read yet.');
+ const c=caretOff(ed),last=segs[segs.length-1];let i=0;if(c!=null&&c<last.b.g-1){const k=segs.findIndex(s=>s.b.g>c);i=k<0?0:k}
+ const go=()=>raStartAt(i);if(speechSynthesis.getVoices().length)return go();
+ let done=false;const once=()=>{if(done)return;done=true;go()};speechSynthesis.addEventListener('voiceschanged',once,{once:true});setTimeout(once,900)}
+function raVoiceSheet(){const vs=hasTTS()?speechSynthesis.getVoices():[],en=vs.filter(v=>/^en/i.test(v.lang)),list=(en.length?en:vs).slice().sort((a,b)=>(b.localService-a.localService)||a.lang.localeCompare(b.lang)||a.name.localeCompare(b.name)),curV=raVoice();
+ sheet(`<h2>Reading voice</h2><p class="sub" style="margin-bottom:6px">These voices are built into this device. Tap one to hear it.</p><div class="list">${list.map(v=>`<button class="snap" data-act="raVoiceSet" data-v="${esc(v.voiceURI)}"${curV&&curV.voiceURI===v.voiceURI?' style="border-color:var(--acc)"':''}><b>${esc(v.name)}${curV&&curV.voiceURI===v.voiceURI?' ✓':''}</b><small>${esc(v.lang)}${v.localService?' · works offline':' · needs internet'}</small></button>`).join('')||'<p class="empty">No voices found on this device.</p>'}</div>
+ <p class="fhint" style="margin-top:12px">Want more? Android Settings › Accessibility › Text-to-speech output › gear next to Speech Services by Google › Install voice data.</p><div class="row" style="margin-top:14px"><button class="btn pri" data-act="raVoiceDone">Done</button></div>`)}
+
+/* ---- Daily tile: prompt of the day + skill of the week ---- */
+const PRS=window.HUB_PROMPTS||[],SKS=window.HUB_SKILLS||[];
+const dayN=()=>{const n=new Date();n.setHours(12,0,0,0);return Math.round((n-new Date(2026,10,30,12))/DAY)};
+function dailyInit(){const t=ymd(new Date());S.daily=S.daily||{};if(S.daily.day!==t){S.daily.day=t;S.daily.off=0}}
+const dpIdx=()=>{dailyInit();const n=PRS.length;return(((dayN()+S.daily.off)%n)+n)%n};
+const skIdx=()=>Math.max(0,Math.floor(dayN()/7))%SKS.length;
+let DW=null;
+function dwClean(){Object.values(S.ws.items).forEach(it=>{if(it.d1&&!(it.f.wrote||'').trim()&&!(DW&&DW.id===it.id)&&!(pt&&pt.id===it.id))wsDel(it.id)})}
+function lessonHTML(k){return (k.h||[]).map(p=>`<p>${esc(p)}</p>`).join('')+(k.l?`<ul>${k.l.map(([a,b])=>`<li><b>${esc(a)}</b>: ${esc(b)}</li>`).join('')}</ul>`:'')+(k.ex?`<div class="dex"><div><small>${esc(k.ex[0])}</small>${esc(k.ex[1])}</div><div class="a"><small>${esc(k.ex[2])}</small>${esc(k.ex[3])}</div></div>`:'')+`<p><b>Try it:</b> ${esc(k.tr)}</p>`}
+function dwTimerUI(){const el=$('#dtBox');if(!el||!DW)return;const run=pt&&pt.id===DW.id;el.classList.toggle('on',!!run);
+ el.innerHTML=run?`${ic('timer')}<b id="dtLeft">${mmss(pt.end-Date.now())}</b><span>left</span><span style="flex:1"></span><button class="btn ghost" data-act="dwStop" style="min-height:36px;padding:4px 12px">Stop timer</button>`:`${ic('timer')}<span>Time's up. Finish your sentence, or keep going.</span>`}
+function dailyRender(){const box=$('#daily');if(!box)return;if(!PRS.length||!SKS.length){box.innerHTML='';return}
+ const it=DW&&S.ws.items[DW.id];if(DW&&!it)DW=null;const k=SKS[skIdx()];
+ if(DW){box.innerHTML=`<div class="daily writing"><div class="dhalf"><span class="lbl">${ic(DW.kind==='p'?'spark':'bulb')}${DW.kind==='p'?'Prompt of the day':'Skill of the week · '+esc(k.t)}</span><p class="dp">${esc(DW.kind==='p'?it.f.prompt:k.tr)}</p>
+  <div class="dtimer" id="dtBox"></div><textarea id="dwIn" placeholder="Start writing. It saves as you type.">${esc(it.f.wrote||'')}</textarea>
+  <div class="row"><button class="btn pri" data-act="dwDone">Done</button><button class="btn" data-act="dwFull">Open full page</button></div><p class="mini" style="margin:0">Saves in your Prompt journal as you type.</p></div></div>`;
+  dwTimerUI();const ta=$('#dwIn');ta.oninput=()=>{it.f.wrote=ta.value;it.updated=Date.now();if(ta.value.trim()){dailyInit();if(DW.kind==='p')S.daily.doneDay=S.daily.day;else S.daily.doneWeek=wkKey()}save(1)};return}
+ const p=PRS[dpIdx()],today=S.daily.day,dd=S.daily.doneDay===today,sd=S.daily.doneWeek===wkKey();
+ box.innerHTML=`<div class="daily"><div class="dhalf"><span class="lbl">${ic('spark')}Prompt of the day</span><span class="mini">${esc(new Date().toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'}))}${dd?' · Done today':''}</span><p class="dp">${esc(p)}</p>
+  <div class="row"><button class="btn pri" data-act="dpGo">${ic('timer')}Write for 5 min</button><button class="btn ghost" data-act="dpNext">Another one</button></div></div>
+  <div class="dhalf"><span class="lbl">${ic('bulb')}Skill of the week</span><span class="mini">Lesson ${skIdx()+1} of ${SKS.length}${sd?' · Practiced this week':''}</span><h3>${esc(k.t)}</h3><p class="dsum">${esc(k.s)}</p>
+  <details class="dles"${S.ui.dles?' open':''}><summary>Read the lesson</summary>${lessonHTML(k)}</details>
+  <div class="row"><button class="btn pri" data-act="skGo">${ic('timer')}Practice for 5 min</button></div></div></div>`;
+ const dl=box.querySelector('.dles');dl&&dl.addEventListener('toggle',()=>{S.ui.dles=dl.open;save(1)})}
+function dwStart(kind){dailyInit();const k=SKS[skIdx()],txt=kind==='p'?PRS[dpIdx()]:`Skill of the week: ${k.t}. ${k.tr}`;
+ const it=wsNew('prompt',{f:{prompt:txt,wrote:''},tags:[kind==='p'?'prompt of the day':'skill practice'],d1:1});
+ DW={id:it.id,kind};audio();pt={id:it.id,end:Date.now()+5*6e4};dailyRender();ptSync();ptTick();
+ const ta=$('#dwIn');if(ta){ta.focus({preventScroll:true});$('#daily').scrollIntoView({behavior:'smooth',block:'start'})}}
+
+Object.assign(A,{
+ readyEdit(){const d=edDoc;if(!d)return;const bk=whereIs(d.id).shelf==='books';
+  if(!d.draftDone)return sheet(`<h2>Is this first draft finished?</h2><p class="sub">The hub keeps your original wording safe in Snapshots, ${bk?'puts a ✓ on this scene in your book':'moves this into your Finished folder'}, and the Claude edit pass unlocks for this page.</p><div class="row"><button class="btn pri" data-act="readyYes">Yes, it's ready for edit</button><button class="btn ghost" data-act="close">Not yet</button></div>`);
+  const o=d.snaps.find(s=>s.keep),fin=isFin(d);
+  sheet(`<h2>Ready for edit</h2><p class="sub">Marked ${esc(ago(d.finAt||(o&&o.t)||d.updated))}. Your original first draft is kept safe in Snapshots.</p><div class="list"><button class="btn" data-act="readyOrig">See the original wording</button><button class="btn" data-act="readyClaude">Edit pass with Claude</button>${bk?'':`<button class="btn" data-act="readyMove">${fin?'Move back to Drafts':'Move to Finished'}</button>`}<button class="btn ghost" data-act="close">Close</button></div>`)},
+ readyYes(){readyDo(edDoc);closeSheet();readyBtn();toast(whereIs(edDoc.id).shelf==='books'?'Ready for edit. Original wording kept safe.':'Ready for edit. It\'s in your Finished folder now.')},
+ readyOrig(){const i=edDoc.snaps.findIndex(s=>s.keep);if(i<0)return toast('No original saved.');A.snapView({dataset:{i}})},
+ readyMove(){edDoc.fin=!isFin(edDoc);save();closeSheet();toast(edDoc.fin?'Moved to Finished.':'Moved back to Drafts.')},
+ readyClaude(){closeSheet();clC=clCtx();clPickSheet('edit')},
+ wFold(t){setFold(S.ui.shelf,t.dataset.k);R.write()},
+ pFold(t){setFold('substack',t.dataset.k);R.posts()},
+ colAdd(t){const c=coll(t.dataset.c);if(!c)return;const sel=new Set(c.poems);const ps=(S.shelves.poems||[]).filter(id=>S.docs[id]);
+  sheet(`<h2>Add poems</h2><p class="sub" style="margin-bottom:10px">Tap to pick. Tap again to take one out.</p><div class="list" id="ckl">${ps.map(id=>`<button class="ckl ${sel.has(id)?'on':''}" data-id="${esc(id)}"><i>${sel.has(id)?'✓':''}</i><b>${esc(S.docs[id].title||'Untitled')}</b></button>`).join('')||'<p class="empty">No poems yet.</p>'}</div><div class="row" style="margin-top:14px"><button class="btn pri" id="ckOk">Done</button></div>`,()=>{
+   $('#ckl').onclick=e=>{const b=e.target.closest('.ckl');if(!b)return;const id=b.dataset.id,on=!sel.has(id);on?sel.add(id):sel.delete(id);b.classList.toggle('on',on);b.querySelector('i').textContent=on?'✓':''};
+   $('#ckOk').onclick=()=>{c.poems=[...c.poems.filter(id=>sel.has(id)),...ps.filter(id=>sel.has(id)&&!c.poems.includes(id))];save();collOpen(c.id);rerender()}})},
+ colRm(t){const c=coll(S.ui.coll);if(!c)return;c.poems=c.poems.filter(p=>p!==t.dataset.id);save();collOpen(c.id);rerender()},
+ pForm(){formSheet()},
+ pFormSet(t){const k=t.dataset.k,F=FORMS[k];edDoc.form=k==='free'?'':k;if(F.syl&&edDoc.syl==null)edDoc.syl=true;save(1);closeSheet();poemSetup();toast(k==='free'?'Free verse. No rules.':F.n+': the guide is on the right of each line.')},
+ pSyl(){edDoc.syl=!edDoc.syl;save(1);poemSetup()},
+ pCenter(){edDoc.center=!edDoc.center;save(1);poemSetup()},
+ pJar(){jarSheet()},
+ jarAdd(){const v=$('#jarIn').value.trim();if(!v)return;edDoc.cuts=edDoc.cuts||[];edDoc.cuts.unshift({t:Date.now(),text:v});save(1);jarSel=null;jarSheet();poemSetup()},
+ jarMove(){if(!jarSel)return;const t=jarSel.t.trim(),r=jarSel.r;jarSel=null;try{ed.focus({preventScroll:true});const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('delete')}catch(e){return toast('Couldn\'t cut those words. Try selecting them again.')}
+  edDoc.cuts=edDoc.cuts||[];edDoc.cuts.unshift({t:Date.now(),text:t});edDoc.html=ed.innerHTML;edDoc.updated=Date.now();edDirty=true;save();toast('Into the jar.');jarSheet();poemSetup()},
+ jarCopy(t){const c=(edDoc.cuts||[])[+t.dataset.i];c&&copyTxt(c.text,'Copied. Paste it wherever it fits.')},
+ jarDel(t){(edDoc.cuts||[]).splice(+t.dataset.i,1);save(1);jarSel=null;jarSheet();poemSetup()},
+ raStart(){if(RA.on)return raStop();raBegin()},
+ raPP(){if(RA.play){RA.play=false;RA.gen++;try{speechSynthesis.cancel()}catch(e){}raBar()}else{RA.play=true;raSpeak()}},
+ raPrev(){RA.gen++;try{speechSynthesis.cancel()}catch(e){}RA.i=Math.max(0,RA.i-1);RA.play?raSpeak():(raHL(RA.segs[RA.i]),raBar())},
+ raNext(){RA.gen++;try{speechSynthesis.cancel()}catch(e){}RA.i=Math.min(RA.segs.length-1,RA.i+1);RA.play?raSpeak():(raHL(RA.segs[RA.i]),raBar())},
+ raRate(t){S.prefs.raRate=Math.round(clamp(.6,2,(S.prefs.raRate||1)+(+t.dataset.d)*.1)*10)/10;save(1);if(RA.play){RA.gen++;try{speechSynthesis.cancel()}catch(e){}raSpeak()}else raBar()},
+ raTop(){RA.gen++;try{speechSynthesis.cancel()}catch(e){}RA.i=0;RA.play=true;raSpeak()},
+ raStop(){raStop()},
+ raVoices(){if(RA.play)A.raPP();raVoiceSheet()},
+ raVoiceSet(t){S.prefs.raVoice=t.dataset.v;save(1);try{speechSynthesis.cancel();speechSynthesis.speak(raUtter('This is how I sound reading your words.'))}catch(e){}raVoiceSheet()},
+ raVoiceDone(){closeSheet();try{speechSynthesis.cancel()}catch(e){}raBar()},
+ raMore(){closeSheet();A.raStart()},
+ dpGo(){dwStart('p')},
+ skGo(){dwStart('s')},
+ dpNext(){dailyInit();S.daily.off=(S.daily.off||0)+1;save(1);dailyRender()},
+ dwDone(){if(!DW)return;const it=S.ws.items[DW.id];if(pt&&pt.id===DW.id){pt=null;ptTick()}const has=it&&(it.f.wrote||'').trim();DW=null;if(it&&!has)wsDel(it.id);save(1);
+  toast(has?'Saved in your Prompt journal.':'Nothing written, so nothing saved.');dailyRender()},
+ dwFull(){if(!DW)return;const id=DW.id;DW=null;wsOpen(id)},
+ dwStop(){pt=null;ptTick();dwTimerUI()}
+});
+
 /* ---------- start ---------- */
 $$('[data-ic]').forEach(e=>e.insertAdjacentHTML('afterbegin',ic(e.dataset.ic)));
 load();p5Init();applyPrefs();route();p5After();
